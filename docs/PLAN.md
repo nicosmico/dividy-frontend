@@ -465,4 +465,5 @@ Prioridades decididas por el dueño del producto (Ronda 11). Cada ítem merece s
 - **Exportar e importar datos** (Ronda 10, decisión 78): se resolverá con el backend.
 - **«Gastó» solo con borde y fondo de la tarjeta** (PR #16, revertido): al verlo, al dueño del producto no le gustaron los rectángulos vacíos con borde; «Gastó» vuelve a ir relleno como «Su parte».
 - **Cerrar cuentas por períodos** (Ronda 11): cuando termina una etapa, se crea un grupo nuevo.
+- **Dibujar la app detrás de la barra de estado en iPhone** (PR #21, probado y cerrado): con `viewport-fit=cover` y `black-translucent`, iOS 26 igual reservó la franja de la hora y pintó encima su propio difuminado (la hora siguió en negro, señal de que ignoró el estilo). Es del sistema y la web no lo puede quitar; se revisará si Apple lo cambia.
 - **Monetizar (anuncios, aportes voluntarios, plan pagado)**: por ahora no. Con poco tráfico los anuncios dejan casi nada y restan confianza; los aportes requieren hacer inicio de actividades; y en Chile pocos pagarían una suscripción por dividir cuentas. Se revisará si Divizy crece.
