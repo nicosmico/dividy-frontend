@@ -217,6 +217,9 @@
   }
   body {
     @apply min-h-svh bg-background text-foreground antialiased;
+    /* viewport-fit=cover: keep content clear of the notch in landscape. */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
     font-family:
       ui-sans-serif,
       system-ui,

@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="theme-color"
       content="#f4f7f2"
@@ -41,7 +44,12 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Divizy" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Installed on iOS the app draws behind the status bar (decision 231):
+         the header and the fixed banner pad themselves with the safe area. -->
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <meta
       name="description"
       content="Divide los gastos de un grupo y descubre quién le debe cuánto a quién, con números que cuadran al peso."

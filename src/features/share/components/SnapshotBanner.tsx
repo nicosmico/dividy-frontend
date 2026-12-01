@@ -48,7 +48,7 @@ export function SnapshotBanner({ takenAt }: { takenAt: string }) {
         aria-hidden='true'
         data-testid='snapshot-compact-banner'
         className={cn(
-          'fixed inset-x-0 top-0 z-30 bg-background transition-opacity duration-150 motion-reduce:transition-none',
+          'fixed inset-x-0 top-0 z-30 bg-background pt-[env(safe-area-inset-top)] transition-opacity duration-150 motion-reduce:transition-none',
           compact ? 'opacity-100' : 'invisible opacity-0'
         )}
       >

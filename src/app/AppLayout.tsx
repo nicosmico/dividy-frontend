@@ -10,7 +10,7 @@ import { MAIN_ID } from '@/lib/focus';
 
 export function AppHeader() {
   return (
-    <header className='mx-auto flex h-16 w-full max-w-lg items-center px-4'>
+    <header className='mx-auto flex h-[calc(4rem+env(safe-area-inset-top))] w-full max-w-lg items-center px-4 pt-[env(safe-area-inset-top)]'>
       <Link
         to='/'
         className='-ml-1 flex items-center gap-2 rounded-xl p-1 text-xl font-extrabold tracking-tight text-brand outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40'
