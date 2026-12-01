@@ -8,7 +8,7 @@ export interface Question {
   answer: ReactNode;
 }
 
-export const REPOSITORY_URL = 'https://github.com/nicosmico/dividy-frontend';
+export const REPOSITORY_URL = 'https://github.com/nicosmico/divizy';
 
 /**
  * The FAQ copy, in one place. The numbers in `pruebas` are rounded on purpose
