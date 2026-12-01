@@ -83,7 +83,7 @@ describe('formatGroupSummary', () => {
     });
     const lines = formatGroupSummary(group, {
       asOf: '24 nov 2026, 10:42',
-      link: 'https://dividy.app/shared#v1.abc',
+      link: 'https://divizy.web.app/shared#v1.abc',
     }).split('\n');
     expect(lines.slice(0, 3)).toEqual([
       '*Asado*',
@@ -92,7 +92,7 @@ describe('formatGroupSummary', () => {
     ]);
     expect(lines.slice(-2)).toEqual([
       '',
-      'Ver el detalle: https://dividy.app/shared#v1.abc',
+      'Ver el detalle: https://divizy.web.app/shared#v1.abc',
     ]);
   });
 

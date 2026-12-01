@@ -8,7 +8,7 @@ import { toast } from 'sonner';
  * open form is never lost.
  */
 export function showUpdateToast(updateSW: (reloadPage?: boolean) => unknown) {
-  toast('Hay una nueva versión de Dividy', {
+  toast('Hay una nueva versión de Divizy', {
     duration: Infinity,
     action: { label: 'Recargar', onClick: () => void updateSW(true) },
   });

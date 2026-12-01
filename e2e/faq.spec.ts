@@ -57,7 +57,7 @@ test.describe('Preguntas frecuentes', () => {
     await expect(page.locator('main details[open]')).toHaveCount(1);
   });
 
-  test('desde una captura, "¿Qué es Dividy?" y volver conserva la captura', async ({
+  test('desde una captura, "¿Qué es Divizy?" y volver conserva la captura', async ({
     page,
   }) => {
     const path = snapshotPath(sampleGroups()[0], TAKEN);
@@ -70,7 +70,7 @@ test.describe('Preguntas frecuentes', () => {
     const before = new URL(page.url());
     expect(before.hash).toMatch(/^#v3\./);
 
-    await banner.getByRole('link', { name: '¿Qué es Dividy?' }).click();
+    await banner.getByRole('link', { name: '¿Qué es Divizy?' }).click();
     await expect(page).toHaveURL(/\/preguntas$/);
     await expect(
       page.getByRole('heading', { level: 1, name: 'Preguntas frecuentes' })
@@ -82,7 +82,7 @@ test.describe('Preguntas frecuentes', () => {
     expect(new URL(page.url()).hash).toBe(before.hash);
 
     // The page's own "Volver" does the same as the browser's back.
-    await banner.getByRole('link', { name: '¿Qué es Dividy?' }).click();
+    await banner.getByRole('link', { name: '¿Qué es Divizy?' }).click();
     await expect(page).toHaveURL(/\/preguntas$/);
     await page.getByRole('link', { name: 'Volver' }).click();
     await expect(page.getByText('Supermercado')).toBeVisible();

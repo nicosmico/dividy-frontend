@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { ViewerChoice, ViewerScope } from '@/domain';
 import { viewerScopeKey, type ViewerRepository } from './viewer-repository';
 
-export const VIEWERS_STORAGE_KEY = 'dividy.viewers';
+export const VIEWERS_STORAGE_KEY = 'divizy.viewers';
 
 const choiceSchema = z.union([
   z.strictObject({ memberId: z.string().min(1) }),

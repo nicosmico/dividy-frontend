@@ -8,7 +8,7 @@ export function InvalidLink() {
     <div className='flex flex-col items-center gap-4 py-16 text-center'>
       <h1 className='text-2xl font-bold'>Este link no se pudo abrir</h1>
       <p className='max-w-sm text-muted-foreground'>
-        Puede estar incompleto o ser de una versión distinta de Dividy. Pide que
+        Puede estar incompleto o ser de una versión distinta de Divizy. Pide que
         te lo compartan de nuevo.
       </p>
       <Button asChild size='lg'>

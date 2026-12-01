@@ -26,7 +26,7 @@ class Boundary extends Component<BoundaryProps, BoundaryState> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    // A screen from an older version of Dividy: reload to get the new one.
+    // A screen from an older version of Divizy: reload to get the new one.
     if (isChunkLoadError(error) && reloadForNewVersion()) return;
     console.error(error, info.componentStack);
   }
@@ -67,7 +67,7 @@ export function ErrorScreen({
         role='alert'
         className='mx-auto flex max-w-lg flex-col items-center gap-4 px-4 py-20 text-center'
       >
-        <h1 className='text-2xl font-bold'>Hay una nueva versión de Dividy</h1>
+        <h1 className='text-2xl font-bold'>Hay una nueva versión de Divizy</h1>
         <p className='text-muted-foreground'>
           Recarga la página para seguir. Tus datos siguen guardados en este
           dispositivo.

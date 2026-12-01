@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export const VIEWERS_KEY = 'dividy.viewers';
+export const VIEWERS_KEY = 'divizy.viewers';
 
 type Choice = { memberId: string } | { none: true };
 

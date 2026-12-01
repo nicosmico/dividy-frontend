@@ -48,7 +48,7 @@ describe('ErrorBoundary', () => {
     vi.mocked(reloadForNewVersion).mockReturnValue(false);
     renderWith(staleChunk);
     expect(
-      screen.getByRole('heading', { name: 'Hay una nueva versión de Dividy' })
+      screen.getByRole('heading', { name: 'Hay una nueva versión de Divizy' })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Recargar' })

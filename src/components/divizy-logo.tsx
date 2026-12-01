@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
  * both colors come from the `--logo-bg` and `--logo-fg` tokens.
  * `public/favicon.svg` is the same drawing with fixed colors.
  */
-export function DividyLogo({ className }: { className?: string }) {
+export function DivizyLogo({ className }: { className?: string }) {
   return (
     <svg
       viewBox='0 0 32 32'

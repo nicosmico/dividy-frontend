@@ -5,7 +5,7 @@
  * fails. The fix is to reload the page, which brings the new version.
  */
 
-const RELOADED_AT_KEY = 'dividy.staleChunkReloadAt';
+const RELOADED_AT_KEY = 'divizy.staleChunkReloadAt';
 /** A file that is really missing must not reload the page in a loop. */
 const COOLDOWN_MS = 10_000;
 

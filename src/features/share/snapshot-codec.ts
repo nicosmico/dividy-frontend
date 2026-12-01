@@ -175,7 +175,7 @@ const DECODERS: Record<number, (payload: string) => Promise<Result<Snapshot>>> =
 const BROKEN =
   'Este link está incompleto o dañado. Pide que te lo compartan de nuevo.';
 const UNSUPPORTED =
-  'Este link es de una versión de Dividy que no conocemos. Pide que te lo compartan de nuevo.';
+  'Este link es de una versión de Divizy que no conocemos. Pide que te lo compartan de nuevo.';
 
 /** Accepts `#v3.xxx`, `v3.xxx` and surrounding whitespace. */
 const TOKEN = /^v(\d{1,4})\.([A-Za-z0-9_-]+)$/;

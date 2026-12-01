@@ -11,7 +11,7 @@ En una app de plata, los tests son la evidencia de que los números son correcto
 | End-to-end    | Playwright (desktop y móvil)     | Flujos completos en un navegador real y regresiones de bugs conocidos                                                                        | `e2e/`                                                          |
 | Accesibilidad | Playwright + axe-core            | Auditoría de cada pantalla principal en claro y oscuro (sin violaciones `serious` ni `critical`) y navegación con teclado                    | `e2e/a11y.spec.ts`, `e2e/keyboard.spec.ts`, `e2e/theme.spec.ts` |
 | Sin conexión  | Playwright contra `vite preview` | Manifest e íconos, y que tras una carga la app abre y escribe con `context.setOffline(true)`                                                 | `e2e/offline.spec.ts`                                           |
-| Nueva versión | Vitest + Playwright              | El aviso "Hay una nueva versión de Dividy": lógica del toast y flujo real con un segundo `sw.js`                                             | `src/app/pwa.test.tsx`, `e2e/pwa-update.spec.ts`                |
+| Nueva versión | Vitest + Playwright              | El aviso "Hay una nueva versión de Divizy": lógica del toast y flujo real con un segundo `sw.js`                                             | `src/app/pwa.test.tsx`, `e2e/pwa-update.spec.ts`                |
 | Visual        | Playwright `toHaveScreenshot`    | Capturas de las pantallas principales en claro y oscuro contra imágenes base (solo en Docker, proyecto `visual`)                             | `e2e/visual.spec.ts`                                            |
 | Tamaño        | Node + Vitest                    | Presupuesto de tamaño gzip del bundle y de cada chunk                                                                                        | `scripts/check-bundle-size.mjs`, `bundle-budget.json`           |
 
@@ -83,7 +83,7 @@ axe no reemplaza probar con un lector de pantalla; cubre contraste, nombres acce
 
 ## Nueva versión (PWA)
 
-El aviso "Hay una nueva versión de Dividy" (`src/app/pwa.ts`) se prueba en dos niveles:
+El aviso "Hay una nueva versión de Divizy" (`src/app/pwa.ts`) se prueba en dos niveles:
 
 - **Unitario** (`src/app/pwa.test.tsx`): `registerSW` se reemplaza por un doble; verifica que registrar no muestra nada, que `onNeedRefresh` muestra el toast, que no desaparece solo y que "Recargar" llama a `updateSW(true)`. La lógica del toast vive en `showUpdateToast(updateSW)`, separada del registro.
 - **E2E con el build real** (`e2e/pwa-update.spec.ts`): carga la app, espera al service worker, "publica" una versión nueva y verifica que aparece el aviso, que la página **no** se recarga sola (una marca en `window` sigue ahí y hay un worker en espera), que "Recargar" recarga y activa el worker nuevo y que los datos siguen. También que la primera visita y una revisión sin cambios no muestran el aviso.

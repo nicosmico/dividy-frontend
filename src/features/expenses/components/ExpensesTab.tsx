@@ -112,7 +112,7 @@ export function ExpensesTab() {
             <>
               <p className='max-w-xs text-sm text-muted-foreground'>
                 Un gasto es algo que alguien pagó y que se reparte entre el
-                grupo. Anótalo y Dividy calcula quién le debe a quién.
+                grupo. Anótalo y Divizy calcula quién le debe a quién.
               </p>
               <AddExpenseButton
                 ref={addButton}

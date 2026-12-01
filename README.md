@@ -1,4 +1,4 @@
-# Dividy
+# Divizy
 
 Divide los gastos de un grupo y descubre quién le debe cuánto a quién, con números que cuadran al peso.
 
@@ -8,17 +8,17 @@ Divide los gastos de un grupo y descubre quién le debe cuánto a quién, con n�
 
 1. Creas un **grupo** (un viaje, un asado, la casa) con sus miembros.
 2. Registras **gastos**: quién pagó, cuánto y entre quiénes se divide.
-3. Dividy calcula el **saldo** de cada persona, propone las **transferencias** mínimas para quedar a mano, y te deja marcarlas como pagadas o copiar un resumen para el chat.
+3. Divizy calcula el **saldo** de cada persona, propone las **transferencias** mínimas para quedar a mano, y te deja marcarlas como pagadas o copiar un resumen para el chat.
 
 ## Instalable y sin conexión
 
-Dividy es una PWA: en el celular o el computador puedes instalarla desde el navegador ("Agregar a la pantalla de inicio" / "Instalar Dividy"). Tras abrirla una vez con internet, funciona sin conexión: la app se guarda en el dispositivo y tus datos nunca salen de él. Cuando hay una versión nueva, un aviso te ofrece recargar.
+Divizy es una PWA: en el celular o el computador puedes instalarla desde el navegador ("Agregar a la pantalla de inicio" / "Instalar Divizy"). Tras abrirla una vez con internet, funciona sin conexión: la app se guarda en el dispositivo y tus datos nunca salen de él. Cuando hay una versión nueva, un aviso te ofrece recargar.
 
 Al eliminar un gasto, un pago o un miembro sin movimientos, un aviso de 6 segundos te deja **Deshacer**. Si tu navegador lo permite, **Compartir resumen** abre el menú de compartir del sistema; si no, se copia al portapapeles.
 
 ## Desarrollo
 
-Requisitos: Node.js 22 o superior (fijado en `.nvmrc`; Netlify lo toma de `netlify.toml`).
+Requisitos: Node.js 22 o superior (fijado en `.nvmrc`; CI lo toma de ahí).
 
 ```bash
 npm install
@@ -52,4 +52,13 @@ Para los E2E, la primera vez ejecuta `npx playwright install chromium`. Si ya ti
 
 ## Stack
 
-React, TypeScript, Vite (con vite-plugin-pwa), Tailwind CSS, shadcn/ui, TanStack Query, React Router, React Hook Form + Zod, Vitest, Playwright + axe-core. Se despliega en Netlify.
+React, TypeScript, Vite (con vite-plugin-pwa), Tailwind CSS, shadcn/ui, TanStack Query, React Router, React Hook Form + Zod, Vitest, Playwright + axe-core. Se publica en Firebase Hosting: <https://divizy.web.app>.
+
+## Publicación
+
+La publica el workflow de CI (`.github/workflows/ci.yml`) con el build que pasó las pruebas:
+
+- **Cada PR** tiene una preview en un canal de Firebase que dura 7 días; el link queda como comentario en el PR.
+- **`main`** se publica en <https://divizy.web.app> solo cuando pasan todas las pruebas (unitarias, E2E y visuales).
+
+La llave es el secreto `FIREBASE_SERVICE_ACCOUNT_DIVIZY` del repo: una cuenta de servicio del proyecto `divizy` que solo puede publicar, creada con `firebase init hosting:github`. La configuración del hosting (rutas de la app, caché y cabeceras) está en `firebase.json`.

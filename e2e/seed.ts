@@ -52,8 +52,8 @@ export async function seedGroups(
   }
   await page.addInitScript(
     (document) => {
-      if (!window.localStorage.getItem('dividy')) {
-        window.localStorage.setItem('dividy', document);
+      if (!window.localStorage.getItem('divizy')) {
+        window.localStorage.setItem('divizy', document);
       }
     },
     JSON.stringify({ version: 4, groups, snapshots: [] })
@@ -85,8 +85,8 @@ export async function seedDocument(
     });
   }
   await page.addInitScript((raw) => {
-    if (!window.localStorage.getItem('dividy')) {
-      window.localStorage.setItem('dividy', raw);
+    if (!window.localStorage.getItem('divizy')) {
+      window.localStorage.setItem('divizy', raw);
     }
   }, JSON.stringify(document));
 }

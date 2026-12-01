@@ -107,7 +107,7 @@ describe('abrir un link de solo lectura', () => {
     );
   });
 
-  it('el aviso completo (no la barra compacta) enlaza a "¿Qué es Dividy?"', async () => {
+  it('el aviso completo (no la barra compacta) enlaza a "¿Qué es Divizy?"', async () => {
     renderWithProviders(undefined, {
       viewers: QUIET,
       route: await linkRoute(snapshotAt(TAKEN)),
@@ -116,7 +116,7 @@ describe('abrir un link de solo lectura', () => {
       name: 'Captura de solo lectura',
     });
     expect(
-      within(banner).getByRole('link', { name: '¿Qué es Dividy?' })
+      within(banner).getByRole('link', { name: '¿Qué es Divizy?' })
     ).toHaveAttribute('href', '/preguntas');
     expect(
       within(screen.getByTestId('snapshot-compact-banner')).queryByRole(
@@ -314,7 +314,7 @@ describe('link inválido', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Puede estar incompleto o ser de una versión distinta de Dividy. Pide que te lo compartan de nuevo.'
+        'Puede estar incompleto o ser de una versión distinta de Divizy. Pide que te lo compartan de nuevo.'
       )
     ).toBeInTheDocument();
     expect(

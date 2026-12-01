@@ -9,7 +9,7 @@ vi.mock('virtual:pwa-register', () => ({ registerSW }));
 
 import { registerServiceWorker, showUpdateToast } from './pwa';
 
-const MESSAGE = 'Hay una nueva versión de Dividy';
+const MESSAGE = 'Hay una nueva versión de Divizy';
 
 describe('aviso de nueva versión', () => {
   beforeEach(() => {

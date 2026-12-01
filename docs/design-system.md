@@ -1,6 +1,6 @@
 # Design system
 
-El design system de Dividy vive solo en el código (decisión 88): tokens semánticos en `src/index.css`, componentes de shadcn/ui en `src/components/ui/` y este documento. Hay modo claro y oscuro; el oscuro sigue al sistema y se puede forzar desde el selector del encabezado (decisión 87).
+El design system de Divizy vive solo en el código (decisión 88): tokens semánticos en `src/index.css`, componentes de shadcn/ui en `src/components/ui/` y este documento. Hay modo claro y oscuro; el oscuro sigue al sistema y se puede forzar desde el selector del encabezado (decisión 87).
 
 ## Reglas de oro
 
@@ -34,7 +34,7 @@ Se definen dos veces en `src/index.css` (`:root` para claro y `.dark` para oscur
 | `--ring` (`ring-ring`, `border-ring`)                           | `#14305F`             | `#D6FEC2`             | Color del foco.                                                                               |
 | `--ring-soft` (`ring-ring-soft`)                                | primario al 15 %      | primario al 20 %      | Halo de 3 px alrededor de un campo con foco.                                                  |
 | `--tab-active` / `--tab-active-foreground`                      | `#FFFFFF` / `#14305F` | `#1F3B6B` / `#ECF6E6` | Pestaña activa.                                                                               |
-| `--brand` (`text-brand`)                                        | `#14305F`             | `#ECF6E6`             | Texto "Dividy" del encabezado.                                                                |
+| `--brand` (`text-brand`)                                        | `#14305F`             | `#ECF6E6`             | Texto "Divizy" del encabezado.                                                                |
 | `--logo-bg` / `--logo-fg` (`fill-logo-bg`, `fill-logo-fg`)      | `#14305F` / `#D6FEC2` | `#D6FEC2` / `#14305F` | Cuadrado y símbolo del logo.                                                                  |
 | `--toast` / `--toast-foreground`                                | `#14305F` / `#ECF6E6` | `#ECF6E6` / `#0B1730` | Fondo y texto de los avisos (toasts).                                                         |
 | `--toast-action` / `--toast-action-foreground`                  | `#D6FEC2` / `#14305F` | `#14305F` / `#D6FEC2` | Botón "Deshacer" del aviso.                                                                   |
@@ -73,7 +73,7 @@ Si cambias un token, recalcula los pares que lo usan y corre `npm run test:e2e` 
 | ----------------------- | ------ | ------------------------------------------------------------------- |
 | `text-3xl font-bold`    | 30 px  | Total del grupo.                                                    |
 | `text-2xl font-bold`    | 24 px  | Título de pantalla (`h1`).                                          |
-| `text-xl`               | 20 px  | Logo "Dividy", monto de una transferencia, título de la bienvenida. |
+| `text-xl`               | 20 px  | Logo "Divizy", monto de una transferencia, título de la bienvenida. |
 | `text-lg font-semibold` | 18 px  | Nombre y total de una tarjeta de grupo, títulos de diálogos.        |
 | `text-base`             | 16 px  | Texto de campos en móvil (16 px evita el zoom de iOS al enfocar).   |
 | `text-sm`               | 14 px  | Texto de interfaz: botones, filas, descripciones, etiquetas.        |
@@ -107,7 +107,7 @@ Los filtros de Gastos (`ExpenseFilterBar`) son botones con `aria-pressed`, `roun
 ## Modo claro y oscuro
 
 - `useTheme()` (`src/hooks/use-theme.ts`) devuelve `{ theme, resolvedTheme, setTheme }`. `theme` es la elección (`system`, `light` o `dark`); `resolvedTheme`, lo que se está mostrando.
-- La elección se guarda en `localStorage` (clave `dividy-theme`, todo en `try/catch`) y se aplica con la clase `dark` en `<html>`. "Sistema" no guarda nada y reacciona en vivo a `prefers-color-scheme`.
+- La elección se guarda en `localStorage` (clave `divizy-theme`, todo en `try/catch`) y se aplica con la clase `dark` en `<html>`. "Sistema" no guarda nada y reacciona en vivo a `prefers-color-scheme`.
 - Un script inline en `index.html` aplica la clase antes de que React monte, para que no haya destello. Si cambias la clave, cámbiala en ambos lugares (un test lo verifica).
 - `<meta name="theme-color">` tiene una versión para claro (`#F4F7F2`) y otra para oscuro (`#0B1730`), con `media`; al elegir un tema a mano, `useTheme` iguala ambas. El `theme_color` del manifest es el del modo claro, porque un manifest no puede depender del tema.
 - Para ver el modo oscuro en pruebas E2E: `test.use({ colorScheme: 'dark' })` o `page.emulateMedia({ colorScheme: 'dark' })`.
@@ -134,7 +134,7 @@ Asignación (la hace `buildExplanation`, `src/features/explanation`): los gastos
 
 ## Logo
 
-Cuadrado redondeado con el símbolo de división girado 45° (una diagonal y dos puntos). Claro: cuadrado navy `#14305F`, símbolo menta `#D6FEC2`. Oscuro: invertido. El componente `DividyLogo` lo dibuja con los tokens `--logo-bg` y `--logo-fg`; `public/favicon.svg` es el mismo dibujo con la versión navy y colores fijos (es la del ícono de la app). Si cambias el logo, regenera los PNG de la PWA con `PW_CHROMIUM_PATH=/ruta/a/chrome node scripts/generate-icons.mjs`.
+Cuadrado redondeado con el símbolo de división girado 45° (una diagonal y dos puntos). Claro: cuadrado navy `#14305F`, símbolo menta `#D6FEC2`. Oscuro: invertido. El componente `DivizyLogo` lo dibuja con los tokens `--logo-bg` y `--logo-fg`; `public/favicon.svg` es el mismo dibujo con la versión navy y colores fijos (es la del ícono de la app). Si cambias el logo, regenera los PNG de la PWA con `PW_CHROMIUM_PATH=/ruta/a/chrome node scripts/generate-icons.mjs`.
 
 ## Íconos
 

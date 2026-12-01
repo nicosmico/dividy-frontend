@@ -40,7 +40,7 @@ export function SnapshotBanner({ takenAt }: { takenAt: string }) {
             to='/preguntas'
             className='text-accent-foreground underline'
           >
-            ¿Qué es Dividy?
+            ¿Qué es Divizy?
           </HelpLink>
         </div>
       </section>

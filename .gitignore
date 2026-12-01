@@ -36,3 +36,7 @@ e2e/__screenshots__/local
 # Mutation testing (Stryker)
 reports/mutation
 .stryker-tmp
+
+# Firebase CLI
+.firebase
+firebase-debug.log

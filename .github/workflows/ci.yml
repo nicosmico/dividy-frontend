@@ -26,6 +26,12 @@ jobs:
       - run: npm run test:coverage
       - run: npm run build
       - run: npm run size
+      # The deploy jobs publish exactly this build.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
 
   e2e:
     name: End-to-end tests
@@ -128,3 +134,66 @@ jobs:
             playwright-report
             test-results
           retention-days: 7
+
+  # Firebase Hosting (project "divizy"). The key is the repository secret
+  # FIREBASE_SERVICE_ACCOUNT_DIVIZY, created with `firebase init hosting:github`
+  # (a service account that can only deploy). Without it (e.g. a PR from a
+  # fork) the deploy steps are skipped with a warning instead of failing.
+  preview:
+    name: Preview on Firebase
+    if: github.event_name == 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DIVIZY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Warn when there is no Firebase key
+        if: env.FIREBASE_SERVICE_ACCOUNT == ''
+        run: echo "::warning title=Sin preview::Falta el secreto FIREBASE_SERVICE_ACCOUNT_DIVIZY, así que no se publicó la preview."
+      # Comments the preview URL on the PR; the channel expires after 7 days.
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DIVIZY }}
+          projectId: divizy
+          expires: 7d
+
+  # Production (https://divizy.web.app) only after every test passed on main.
+  deploy:
+    name: Deploy to Firebase
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, e2e, visual]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DIVIZY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Warn when there is no Firebase key
+        if: env.FIREBASE_SERVICE_ACCOUNT == ''
+        run: echo "::warning title=Sin deploy::Falta el secreto FIREBASE_SERVICE_ACCOUNT_DIVIZY, así que no se publicó."
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DIVIZY }}
+          projectId: divizy
+          channelId: live
