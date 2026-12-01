@@ -34,7 +34,7 @@ async function listColors(page: Page): Promise<string[]> {
 
 async function storedMembers(page: Page) {
   return page.evaluate(() => {
-    const doc = JSON.parse(window.localStorage.getItem('dividy') ?? '{}');
+    const doc = JSON.parse(window.localStorage.getItem('divizy') ?? '{}');
     return {
       version: doc.version as number,
       members: doc.groups[0].members as {
@@ -188,7 +188,7 @@ test('migra un documento v2 sembrado: misma cara (semilla = id) y colores en ord
   await page.getByRole('button', { name: 'Cambiar avatar de Cami' }).click();
   await expect(page.getByText('Cara nueva para Cami')).toBeVisible();
   const stored = await page.evaluate(() =>
-    JSON.parse(window.localStorage.getItem('dividy') ?? '{}')
+    JSON.parse(window.localStorage.getItem('divizy') ?? '{}')
   );
   expect(stored.version).toBe(4);
   expect(stored.groups[0].expenses).toHaveLength(1);

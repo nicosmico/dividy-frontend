@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { CircleHelp } from 'lucide-react';
 import { Link, Outlet } from 'react-router';
 
-import { DividyLogo } from '@/components/dividy-logo';
+import { DivizyLogo } from '@/components/divizy-logo';
 import { PageFallback } from '@/components/page-fallback';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -15,8 +15,8 @@ export function AppHeader() {
         to='/'
         className='-ml-1 flex items-center gap-2 rounded-xl p-1 text-xl font-extrabold tracking-tight text-brand outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40'
       >
-        <DividyLogo />
-        Dividy
+        <DivizyLogo />
+        Divizy
       </Link>
       <div className='-mr-2 ml-auto flex items-center'>
         <Button asChild variant='ghost' size='icon'>

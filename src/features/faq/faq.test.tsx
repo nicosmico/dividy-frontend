@@ -11,7 +11,7 @@ describe('Preguntas frecuentes', () => {
       await screen.findByRole('heading', { name: 'Preguntas frecuentes' })
     ).toBeInTheDocument();
     expect(
-      screen.getByText('Lo que más nos preguntan sobre Dividy.')
+      screen.getByText('Lo que más nos preguntan sobre Divizy.')
     ).toBeInTheDocument();
     const items = document.querySelectorAll('main details');
     expect(items).toHaveLength(7);
@@ -95,9 +95,9 @@ describe('Preguntas frecuentes', () => {
       route: '/preguntas',
     });
     await screen.findByRole('heading', { name: 'Preguntas frecuentes' });
-    expect(document.title).toBe('Preguntas frecuentes · Dividy');
+    expect(document.title).toBe('Preguntas frecuentes · Divizy');
     unmount();
-    expect(document.title).not.toBe('Preguntas frecuentes · Dividy');
+    expect(document.title).not.toBe('Preguntas frecuentes · Divizy');
   });
 });
 

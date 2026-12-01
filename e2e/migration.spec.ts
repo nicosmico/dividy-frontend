@@ -66,7 +66,7 @@ test('migra los datos de la versión antigua a un grupo "Mi grupo"', async ({
   const keys = await page.evaluate(() => ({
     members: window.localStorage.getItem('members-store'),
     bills: window.localStorage.getItem('bills-store'),
-    doc: window.localStorage.getItem('dividy'),
+    doc: window.localStorage.getItem('divizy'),
   }));
   expect(keys.members).toBeNull();
   expect(keys.bills).toBeNull();

@@ -16,8 +16,8 @@ export default defineConfig({
       // Icons and manifest are committed in public/ and linked from index.html.
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Dividy',
-        short_name: 'Dividy',
+        name: 'Divizy',
+        short_name: 'Divizy',
         description:
           'Divide los gastos de un grupo y descubre quién le debe cuánto a quién, con números que cuadran al peso.',
         lang: 'es-CL',

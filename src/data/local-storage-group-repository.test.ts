@@ -28,7 +28,7 @@ describeGroupRepositoryContract('LocalStorageGroupRepository', () => {
 });
 
 describe('LocalStorageGroupRepository', () => {
-  it('guarda un documento versionado bajo la clave "dividy"', async () => {
+  it('guarda un documento versionado bajo la clave "divizy"', async () => {
     const group = makeGroup({ members: ['A', 'B'] });
     await makeRepo().save(group);
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!)).toEqual({

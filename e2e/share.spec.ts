@@ -254,7 +254,7 @@ test('compartir por link: abrir sin datos, solo lectura, guardar, actualizar, av
   await expect(
     other.getByRole('button', { name: /Guardar en mi celular/ })
   ).toHaveCount(0);
-  await other.getByRole('link', { name: 'Dividy', exact: true }).click();
+  await other.getByRole('link', { name: 'Divizy', exact: true }).click();
   await expect(
     other.getByRole('heading', { name: 'Mis grupos' })
   ).toBeVisible();
@@ -356,7 +356,7 @@ test('un link corrupto, truncado o de otra versión muestra una pantalla amable'
     ).toBeVisible();
     await expect(
       page.getByText(
-        'Puede estar incompleto o ser de una versión distinta de Dividy.'
+        'Puede estar incompleto o ser de una versión distinta de Divizy.'
       )
     ).toBeVisible();
     await expect(
@@ -420,7 +420,7 @@ test('un documento v3 (sin capturas) se migra a v4 al guardar una captura, sin p
   await expect(page.getByText('Captura guardada en Mis grupos')).toBeVisible();
 
   const stored = await page.evaluate(() =>
-    JSON.parse(window.localStorage.getItem('dividy') ?? '{}')
+    JSON.parse(window.localStorage.getItem('divizy') ?? '{}')
   );
   expect(stored.version).toBe(4);
   expect(stored.groups.map((g: { name: string }) => g.name)).toEqual(
@@ -428,7 +428,7 @@ test('un documento v3 (sin capturas) se migra a v4 al guardar una captura, sin p
   );
   expect(stored.snapshots).toHaveLength(1);
 
-  await page.getByRole('link', { name: 'Dividy', exact: true }).click();
+  await page.getByRole('link', { name: 'Divizy', exact: true }).click();
   await expect(page.getByRole('link', { name: /Viaje a Pucón/ })).toBeVisible();
   await expect(
     page.getByRole('region', { name: 'Compartidos conmigo · solo lectura' })

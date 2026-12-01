@@ -51,7 +51,7 @@ test('si el archivo sigue faltando, no recarga en bucle: pide recargar', async (
 
   await page.getByRole('link', { name: 'Saldos' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Hay una nueva versión de Dividy' })
+    page.getByRole('heading', { name: 'Hay una nueva versión de Divizy' })
   ).toBeVisible();
   // One reload at most: the first try, and the one after reloading.
   expect(requests).toBeLessThanOrEqual(2);

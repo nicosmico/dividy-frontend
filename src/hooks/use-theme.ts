@@ -4,7 +4,7 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
 /** Same key as the inline script in `index.html`, which runs before React. */
-export const THEME_STORAGE_KEY = 'dividy-theme';
+export const THEME_STORAGE_KEY = 'divizy-theme';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 

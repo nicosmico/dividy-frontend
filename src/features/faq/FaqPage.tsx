@@ -5,9 +5,9 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { FaqItem } from './FaqItem';
 import { QUESTIONS } from './questions';
 
-const TITLE = 'Preguntas frecuentes · Dividy';
+const TITLE = 'Preguntas frecuentes · Divizy';
 
-/** `/preguntas`: the questions people ask before trusting Dividy. */
+/** `/preguntas`: the questions people ask before trusting Divizy. */
 export function FaqPage() {
   const { hash, key } = useLocation();
   const navigate = useNavigate();
@@ -52,7 +52,7 @@ export function FaqPage() {
           Preguntas frecuentes
         </h1>
         <p className='text-muted-foreground'>
-          Lo que más nos preguntan sobre Dividy.
+          Lo que más nos preguntan sobre Divizy.
         </p>
       </div>
       <div className='grid gap-2'>

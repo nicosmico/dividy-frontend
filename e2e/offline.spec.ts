@@ -11,7 +11,7 @@ test('instalable: el manifest declara nombre, colores, idioma e íconos', async 
   expect(href).toBeTruthy();
   const manifest = await (await request.get(href!)).json();
   expect(manifest).toMatchObject({
-    name: 'Dividy',
+    name: 'Divizy',
     lang: 'es-CL',
     display: 'standalone',
     theme_color: '#F4F7F2',

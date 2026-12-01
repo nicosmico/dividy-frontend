@@ -21,12 +21,12 @@ export const QUESTIONS: readonly Question[] = [
     answer: (
       <>
         <p>
-          Solo en este teléfono o computador, en tu navegador. Dividy no tiene
+          Solo en este teléfono o computador, en tu navegador. Divizy no tiene
           cuentas ni un servidor donde queden tus gastos: nadie más los ve.
         </p>
         <p>
           Por lo mismo, si borras los datos del navegador (o el historial con
-          «datos de sitios»), tus grupos se borran. Si usas Dividy en otro
+          «datos de sitios»), tus grupos se borran. Si usas Divizy en otro
           navegador, empiezas de cero.
         </p>
       </>
@@ -51,7 +51,7 @@ export const QUESTIONS: readonly Question[] = [
   {
     id: 'costo',
     question: '¿Necesito cuenta? ¿Cuesta algo?',
-    answer: <p>No y no. Dividy es gratis, sin cuentas y sin anuncios.</p>,
+    answer: <p>No y no. Divizy es gratis, sin cuentas y sin anuncios.</p>,
   },
   {
     id: 'otro-telefono',
@@ -73,7 +73,7 @@ export const QUESTIONS: readonly Question[] = [
           uno, cómo se dividió cada gasto y cuánto le toca.
         </p>
         <p>
-          Dividy trabaja con montos exactos: nunca pierde ni inventa un peso. Si
+          Divizy trabaja con montos exactos: nunca pierde ni inventa un peso. Si
           al dividir sobra un peso (por ejemplo, $10.000 entre 3), se le asigna
           a alguien y queda a la vista en su parte.
         </p>
@@ -91,7 +91,7 @@ export const QUESTIONS: readonly Question[] = [
           es quien más debe el que reparte.
         </p>
         <p>
-          Son una sugerencia: pueden pagarse como prefieran, y Dividy recalcula
+          Son una sugerencia: pueden pagarse como prefieran, y Divizy recalcula
           con lo que registres.
         </p>
       </>

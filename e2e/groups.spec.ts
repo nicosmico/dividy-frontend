@@ -5,7 +5,7 @@ test('crear grupo, administrar miembros, persistir tras recargar y eliminar el g
   page,
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Dividy');
+  await expect(page).toHaveTitle('Divizy');
   await expect(
     page.getByRole('heading', { name: 'Divide gastos sin enredos' })
   ).toBeVisible();
@@ -35,7 +35,7 @@ test('crear grupo, administrar miembros, persistir tras recargar y eliminar el g
   ).toBeVisible();
 
   // It appears in "Mis grupos".
-  await page.getByRole('link', { name: 'Dividy' }).click();
+  await page.getByRole('link', { name: 'Divizy' }).click();
   await expect(page.getByRole('heading', { name: 'Mis grupos' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Viaje a Pucón/ })).toContainText(
     '3 miembros'

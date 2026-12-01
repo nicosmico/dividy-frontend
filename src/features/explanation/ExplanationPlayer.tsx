@@ -79,7 +79,7 @@ function usePageVisible(): boolean {
 }
 
 /**
- * The four-step animation of how Dividy computes who owes whom (decision 90),
+ * The four-step animation of how Divizy computes who owes whom (decision 90),
  * drawn from the real domain: `buildExplanation` for the bars and
  * `computeMemberMoods` for the faces. The rows are the same `PaidShareRow` the
  * Saldos chart draws, for any number of members. Step 2 goes through the

@@ -4,7 +4,7 @@ import { serveDist, type DistServer } from './dist-server';
 import { sampleGroups, seedGroups } from './seed';
 
 /**
- * The "Hay una nueva versión de Dividy" toast, against the real build (`dist/`).
+ * The "Hay una nueva versión de Divizy" toast, against the real build (`dist/`).
  * A "second build" is simulated by serving a `sw.js` whose bytes differ (one
  * extra comment): the browser treats any byte change as a new version, installs
  * it and, because the app uses `registerType: 'prompt'`, leaves it waiting until
@@ -16,7 +16,7 @@ import { sampleGroups, seedGroups } from './seed';
  * would affect the tests that run in parallel.
  */
 
-const TOAST = 'Hay una nueva versión de Dividy';
+const TOAST = 'Hay una nueva versión de Divizy';
 
 test.skip(
   ({ browserName }) => browserName === 'webkit',

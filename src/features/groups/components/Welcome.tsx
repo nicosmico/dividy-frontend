@@ -15,7 +15,7 @@ const WELCOME_QUESTIONS = ['datos', 'compartir', 'costo'];
 
 /**
  * "Mis grupos" without groups (decision 90): the animated example of how
- * Dividy computes who owes whom. The example is a real group built in memory
+ * Divizy computes who owes whom. The example is a real group built in memory
  * with the domain; it is never saved.
  */
 export function Welcome() {
@@ -29,7 +29,7 @@ export function Welcome() {
           Divide gastos sin enredos
         </h1>
         <p className='text-muted-foreground'>
-          Anota quién pagó qué y Dividy te dice quién le transfiere a quién.
+          Anota quién pagó qué y Divizy te dice quién le transfiere a quién.
         </p>
       </div>
       <div className='grid gap-2'>

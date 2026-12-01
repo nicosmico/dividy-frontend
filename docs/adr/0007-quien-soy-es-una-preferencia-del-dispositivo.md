@@ -1,6 +1,6 @@
 # "Quién soy" es una preferencia del dispositivo, guardada fuera del grupo y de la captura
 
-Dividy muestra primero lo tuyo (titular de Saldos, transferencias, gráfico y saldos) cuando sabe qué **Viewer** ("tú") eres en un grupo o en una captura. Decidimos que esa elección **no es un dato del grupo**: se guarda solo en el celular, en su propia clave de `localStorage` (`dividy.viewers`), detrás de un puerto asíncrono `ViewerRepository` (ADR 0002).
+Divizy muestra primero lo tuyo (titular de Saldos, transferencias, gráfico y saldos) cuando sabe qué **Viewer** ("tú") eres en un grupo o en una captura. Decidimos que esa elección **no es un dato del grupo**: se guarda solo en el celular, en su propia clave de `localStorage` (`divizy.viewers`), detrás de un puerto asíncrono `ViewerRepository` (ADR 0002).
 
 ## Qué se guarda
 
@@ -24,7 +24,7 @@ Dividy muestra primero lo tuyo (titular de Saldos, transferencias, gráfico y sa
 
 - **No viaja.** El link compartido (ADR 0006) es una captura del grupo, igual para todos; quien lo abre elige por sí mismo. Si "quién soy" estuviera en el grupo o en la captura, compartirlo diría quién eres tú en el grupo del otro.
 - **Es del dispositivo.** Cuando haya backend (Fase 5), pasará a ser "la cuenta de este miembro" sin migrar grupos: el puerto se reemplaza por uno que lea la cuenta, y los grupos no cambian.
-- **Sin migración.** El documento de grupos (`dividy`, v4) no se toca: ningún usuario existente ve su documento reescrito, y una versión anterior de la app (por ejemplo un service worker en caché) sigue leyendo el documento sin romperse.
+- **Sin migración.** El documento de grupos (`divizy`, v4) no se toca: ningún usuario existente ve su documento reescrito, y una versión anterior de la app (por ejemplo un service worker en caché) sigue leyendo el documento sin romperse.
 
 ## Considered Options
 

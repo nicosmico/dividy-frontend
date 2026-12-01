@@ -13,11 +13,11 @@ function memoryStorage() {
 describe('isChunkLoadError', () => {
   it.each([
     // Chrome / Edge
-    'Failed to fetch dynamically imported module: https://dividy.app/assets/balances-BOd7T05c.js',
+    'Failed to fetch dynamically imported module: https://divizy.web.app/assets/balances-BOd7T05c.js',
     // Safari
     'Importing a module script failed.',
     // Firefox
-    'error loading dynamically imported module: https://dividy.app/assets/balances-BOd7T05c.js',
+    'error loading dynamically imported module: https://divizy.web.app/assets/balances-BOd7T05c.js',
     // Vite, a screen's stylesheet
     'Unable to preload CSS for /assets/index-abc.css',
   ])('reconoce «%s»', (message) => {

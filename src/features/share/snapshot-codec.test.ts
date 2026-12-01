@@ -123,7 +123,7 @@ describe('encodeSnapshot / decodeSnapshot', () => {
 
   it('buildSnapshotUrl pone el grupo en el hash, nunca en la ruta ni en la query', async () => {
     const token = await encodeSnapshot(sampleSnapshot());
-    const url = new URL(buildSnapshotUrl('https://dividy.app', token));
+    const url = new URL(buildSnapshotUrl('https://divizy.web.app', token));
     expect(url.pathname).toBe('/shared');
     expect(url.search).toBe('');
     expect(url.hash).toBe(`#${token}`);
@@ -517,7 +517,7 @@ describe('tamaño del link', () => {
     ).toHaveLength(15);
     expect(snapshot.members).toHaveLength(8);
     const token = await encodeSnapshot(snapshot);
-    const url = buildSnapshotUrl('https://dividy.netlify.app', token);
+    const url = buildSnapshotUrl('https://divizy.web.app', token);
     // Measured (ADR 0006): v1 1.897 characters; v2 with 15 custom splits, 2.161 (2.195 with the URL); v3 (adds the currency) 2.167 (2.201 with the URL).
     expect(url.length).toBeLessThan(4_000);
     expect(token.length).toBeLessThan(2_400);
@@ -530,9 +530,9 @@ describe('tamaño del link', () => {
       createSnapshot({ ...busyGroup(), currency: 'USD' }, TAKEN)
     );
     expect(Math.abs(usd.length - clp.length)).toBeLessThan(20);
-    expect(
-      buildSnapshotUrl('https://dividy.netlify.app', usd).length
-    ).toBeLessThan(4_000);
+    expect(buildSnapshotUrl('https://divizy.web.app', usd).length).toBeLessThan(
+      4_000
+    );
   });
 });
 

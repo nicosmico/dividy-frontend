@@ -7,8 +7,8 @@ import {
 import { emptyDocument, parseDocument, type RejectedGroup } from './migrations';
 import type { StoredDocument } from './schema';
 
-export const STORAGE_KEY = 'dividy';
-export const CORRUPTED_KEY_PREFIX = 'dividy.corrupted.';
+export const STORAGE_KEY = 'divizy';
+export const CORRUPTED_KEY_PREFIX = 'divizy.corrupted.';
 
 export interface LocalStorageStoreOptions {
   storage?: Storage;
@@ -25,9 +25,9 @@ export interface LocalStorageStoreOptions {
  *
  * Corrupt content is never deleted: when the whole document is unusable
  * (invalid JSON, unknown version) its raw text is copied to
- * `dividy.corrupted.<ISO>` and the store starts empty; when only some groups
+ * `divizy.corrupted.<ISO>` and the store starts empty; when only some groups
  * or snapshots break invariants, those are copied (with the reason) to
- * `dividy.corrupted.<ISO>` and skipped while the valid ones load. Data in the
+ * `divizy.corrupted.<ISO>` and skipped while the valid ones load. Data in the
  * old format (`members-store` / `bills-store`) is migrated lazily on first
  * use.
  */
@@ -102,7 +102,7 @@ export class LocalStorageStore {
   }
 
   /**
-   * Copies `text` to `dividy.corrupted.<ISO>` (suffixed with `#n` for the
+   * Copies `text` to `divizy.corrupted.<ISO>` (suffixed with `#n` for the
    * n-th entry of the same read) once per distinct content.
    */
   private backUp(dedupeKey: string, text: string, index = 0): void {

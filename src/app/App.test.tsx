@@ -35,7 +35,7 @@ describe('App', () => {
 
   it('el logo del encabezado lleva al inicio', async () => {
     const { user } = renderWithProviders(undefined, { route: '/groups/new' });
-    await user.click(screen.getByRole('link', { name: 'Dividy' }));
+    await user.click(screen.getByRole('link', { name: 'Divizy' }));
     await waitFor(() => expect(currentPath()).toBe('/'));
   });
 });

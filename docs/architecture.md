@@ -1,6 +1,6 @@
 # Arquitectura
 
-Dividy es una SPA (React + Vite) sin backend. La arquitectura separa tres capas para que la lógica de dinero sea pura y testeable, y para que cambiar `localStorage` por una API sea agregar una implementación y no reescribir la app.
+Divizy es una SPA (React + Vite) sin backend. La arquitectura separa tres capas para que la lógica de dinero sea pura y testeable, y para que cambiar `localStorage` por una API sea agregar una implementación y no reescribir la app.
 
 ```
 UI (React, shadcn/ui)  ──usa──▶  hooks de datos (TanStack Query)  ──usa──▶  GroupRepository, SnapshotRepository y ViewerRepository (puertos)
@@ -31,9 +31,9 @@ UI (React, shadcn/ui)  ──usa──▶  hooks de datos (TanStack Query)  ─�
   - **Documento v3** (historia): cada miembro tiene `avatar: { color: 0-7, seed }`. La migración `v2 → v3` (`migrations[2]`) pone `seed = id` (nadie cambia de cara) y asigna los colores en el orden de los miembros de cada grupo, sin repetir hasta 8 y volviendo a empezar desde el 9.º; no toca nada más, así que no se pierden datos. Un documento v3 se lee tal cual; uno con versión mayor se rechaza.
   - **Documento v2** (historia): igual que la v1, pero los nombres de grupos y miembros y las descripciones de gastos empiezan con mayúscula. La migración `v1 → v2` (`migrations[1]` en `src/data/migrations.ts`) aplica `capitalizeFirst` a esos textos. Si capitalizar un nombre de miembro chocara (sin distinguir mayúsculas) con otro del mismo grupo, conserva el valor original para no perder datos; con datos v1 válidos no ocurre, porque la unicidad ya ignoraba mayúsculas. Un documento v2 se lee tal cual; uno con versión mayor se rechaza.
 - `SnapshotRepository`: segundo puerto asíncrono (`list`, `get`, `save`, `delete`, clave `sourceGroupId`) para las capturas guardadas desde un link; mismas reglas que `GroupRepository` (no tiene reglas de negocio: qué captura gana lo decide el dominio). Implementaciones `LocalStorageSnapshotRepository` e `InMemorySnapshotRepository`, con su propia suite de contrato.
-  - **Documento v4** (`CURRENT_VERSION = 4`): `{ version, groups, snapshots }`. La migración `v3 → v4` (`migrations[3]`) agrega `snapshots: []` y no toca nada más. Cada captura se valida por separado (`snapshotSchema`, con `getSnapshotIssues`, y una sola por `sourceGroupId`); las inválidas van a cuarentena (`dividy.corrupted.<ISO>`, con `{ reason, snapshot }`) igual que los grupos. Un documento v4 sin la lista se lee como vacía.
+  - **Documento v4** (`CURRENT_VERSION = 4`): `{ version, groups, snapshots }`. La migración `v3 → v4` (`migrations[3]`) agrega `snapshots: []` y no toca nada más. Cada captura se valida por separado (`snapshotSchema`, con `getSnapshotIssues`, y una sola por `sourceGroupId`); las inválidas van a cuarentena (`divizy.corrupted.<ISO>`, con `{ reason, snapshot }`) igual que los grupos. Un documento v4 sin la lista se lee como vacía.
   - `LocalStorageStore`: dueño del documento (leer, escribir, migración desde el formato antiguo y cuarentena). `LocalStorageGroupRepository` y `LocalStorageSnapshotRepository` comparten una sola instancia (se arma en `App.tsx`), así leen y escriben el mismo documento sin pisarse y la migración antigua y los respaldos ocurren una vez.
-- `ViewerRepository`: tercer puerto asíncrono (`get`, `set`, `clear`, por `ViewerScope`) con "quién soy" en este dispositivo (ADR 0007). `LocalStorageViewerRepository` lo guarda en su **propia clave** (`dividy.viewers`, `{ version: 1, choices: { 'group:<id>' | 'snapshot:<id>': choice } }`), fuera del documento de grupos (que sigue en v4) y por tanto sin pasar por `LocalStorageStore`; un valor ilegible cuenta como "nadie preguntó". `InMemoryViewerRepository` para tests, con su suite de contrato.
+- `ViewerRepository`: tercer puerto asíncrono (`get`, `set`, `clear`, por `ViewerScope`) con "quién soy" en este dispositivo (ADR 0007). `LocalStorageViewerRepository` lo guarda en su **propia clave** (`divizy.viewers`, `{ version: 1, choices: { 'group:<id>' | 'snapshot:<id>': choice } }`), fuera del documento de grupos (que sigue en v4) y por tanto sin pasar por `LocalStorageStore`; un valor ilegible cuenta como "nadie preguntó". `InMemoryViewerRepository` para tests, con su suite de contrato.
 - `InMemoryGroupRepository`: para tests.
 - Tests de contrato compartidos: la misma suite corre contra cada implementación de cada puerto (y correrá contra una futura `HttpGroupRepository`).
 
@@ -45,7 +45,7 @@ src/
                        (QueryClient + RepositoryProvider + Toaster), router.tsx (AppRoutes),
                        AppLayout (enlace "Saltar al contenido", header + columna max-w-lg),
                        ErrorBoundary, NotFoundPage, pwa.ts (registro del service worker)
-  components/          dividy-logo, balance-label (saldo en palabras y color), theme-toggle, form-field, responsive-dialog, page-dialog, page-fallback, tab-nav (las pestañas de un grupo y de una captura)
+  components/          divizy-logo, balance-label (saldo en palabras y color), theme-toggle, form-field, responsive-dialog, page-dialog, page-fallback, tab-nav (las pestañas de un grupo y de una captura)
     ui/                shadcn/ui (button, input, label, card, dialog, alert-dialog, drawer,
                        dropdown-menu, radio-group, segmented-control, select, separator, skeleton, badge, sonner)
   features/
@@ -116,7 +116,7 @@ Los saldos y transferencias **no se persisten**: siempre se derivan de gastos y 
 `vite-plugin-pwa` (modo `generateSW`, `registerType: 'prompt'`) genera `manifest.webmanifest` y el service worker (Workbox) en el build. El manifest está en español (`lang: es-CL`, `display: standalone`, `theme_color #F4F7F2`, `background_color #F4F7F2`). Los íconos (192, 512, maskable 512 y `apple-touch-icon` 180) están commiteados en `public/` y se regeneran desde `public/favicon.svg` con `node scripts/generate-icons.mjs` (usa Playwright para sacar la captura del SVG).
 
 - **App shell sin conexión:** se precachean todos los assets del build (JS de cada ruta, CSS, íconos) y toda navegación cae en `index.html`, así que cualquier URL (`/groups/abc/expenses`) abre sin red. Los datos viven en `localStorage`, por eso lectura y escritura siguen funcionando.
-- **Actualizaciones:** `src/app/pwa.ts` registra el service worker; cuando hay una versión nueva muestra un toast "Hay una nueva versión de Dividy" con el botón **Recargar**. No se recarga solo para no perder un formulario a medio llenar. En desarrollo (`npm run dev`) no hay service worker.
+- **Actualizaciones:** `src/app/pwa.ts` registra el service worker; cuando hay una versión nueva muestra un toast "Hay una nueva versión de Divizy" con el botón **Recargar**. No se recarga solo para no perder un formulario a medio llenar. En desarrollo (`npm run dev`) no hay service worker.
 - iOS: `apple-touch-icon` y los meta `apple-mobile-web-app-*` están en `index.html`.
 
 ## Pasar a backend (futuro)
