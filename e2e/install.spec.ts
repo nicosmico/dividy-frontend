@@ -12,26 +12,22 @@ import { skipViewerSheet } from './viewer';
 const CARD_TITLE = '¿Quieres Divizy como app en tu teléfono?';
 const IPHONE_SAFARI =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
-const DESKTOP_CHROME =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+const ANDROID_CHROME =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
 const TAKEN = '2026-11-24T13:42:00.000Z';
 
 test.describe('Instalar como app (con el prompt del navegador)', () => {
-  // A desktop user agent, so that only the captured event makes it installable.
-  test.use({ userAgent: DESKTOP_CHROME });
+  // Chrome on Android: the captured event makes it installable with one tap.
+  test.use({ userAgent: ANDROID_CHROME });
 
-  test('el ícono del encabezado aparece con el evento y llama a prompt()', async ({
+  test('con el evento, el ícono del encabezado llama a prompt() en vez de abrir la guía', async ({
     page,
   }) => {
     await page.goto('/');
     const icon = page.getByRole('button', { name: 'Instalar app' });
-    await expect(
-      page.getByRole('link', { name: 'Preguntas frecuentes' })
-    ).toBeVisible();
-    await expect(icon).toHaveCount(0);
+    await expect(icon).toBeVisible();
 
     await emitInstallPrompt(page);
-    await expect(icon).toBeVisible();
     await icon.click();
     expect(await promptedCount(page)).toBe(1);
     await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -120,7 +116,9 @@ test.describe('Instalar como app (con el prompt del navegador)', () => {
     await page.goto('/preguntas#instalar');
     const item = page.locator('details#instalar');
     await expect(item).toHaveAttribute('open', '');
-    await expect(item.getByRole('button')).toHaveCount(0);
+    await expect(
+      item.getByRole('button', { name: 'Agregar a inicio' })
+    ).toHaveCount(0);
     await emitInstallPrompt(page);
     await item.getByRole('button', { name: 'Agregar a inicio' }).click();
     expect(await promptedCount(page)).toBe(1);

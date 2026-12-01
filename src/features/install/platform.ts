@@ -51,7 +51,8 @@ export function detectInstallPlatform({
   hasInstallPrompt,
 }: InstallPlatformInput): InstallPlatform {
   if (isStandalone) return 'installed';
-  if (hasInstallPrompt) return 'android-prompt';
+  // Only phones: a computer's browser can install too, but we don't invite there.
+  if (hasInstallPrompt && /Android/.test(userAgent)) return 'android-prompt';
   if (IN_APP.test(userAgent) || ANDROID_WEBVIEW.test(userAgent)) {
     return 'in-app';
   }

@@ -147,10 +147,10 @@ const CASES: Case[] = [
     expected: 'android-prompt',
   },
   {
-    name: 'Chrome de escritorio con evento capturado',
+    name: 'Chrome de escritorio con evento capturado (no invitamos en computador)',
     userAgent: WINDOWS_CHROME,
     hasInstallPrompt: true,
-    expected: 'android-prompt',
+    expected: 'unsupported',
   },
   {
     name: 'Windows Chrome sin evento',

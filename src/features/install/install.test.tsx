@@ -303,6 +303,8 @@ describe('tarjeta en Mis grupos', () => {
   });
 
   it('con el prompt capturado el botón es "Agregar a inicio" y lo llama directo', async () => {
+    // Android without the event yet: manual steps until the browser offers it.
+    setUserAgent(ANDROID_FIREFOX);
     secondSession();
     const { user } = renderWithProviders(undefined, {
       groups: [withExpenses()],
