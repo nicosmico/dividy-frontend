@@ -117,6 +117,7 @@ Los saldos y transferencias **no se persisten**: siempre se derivan de gastos y 
 
 - **App shell sin conexión:** se precachean todos los assets del build (JS de cada ruta, CSS, íconos) y toda navegación cae en `index.html`, así que cualquier URL (`/groups/abc/expenses`) abre sin red. Los datos viven en `localStorage`, por eso lectura y escritura siguen funcionando.
 - **Actualizaciones:** `src/app/pwa.ts` registra el service worker; cuando hay una versión nueva muestra un toast "Hay una nueva versión de Divizy" con el botón **Recargar**. No se recarga solo para no perder un formulario a medio llenar. En desarrollo (`npm run dev`) no hay service worker.
+- **Versión:** `scripts/app-version.mjs` calcula `AAAA.MM.DD.N` en el build (decisión 232); se lee desde `src/lib/app-version.ts` y se muestra en las Preguntas frecuentes y en las pantallas de error.
 - iOS: `apple-touch-icon` y los meta `apple-mobile-web-app-*` están en `index.html`.
 
 ## Pasar a backend (futuro)

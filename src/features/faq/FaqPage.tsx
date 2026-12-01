@@ -2,6 +2,8 @@ import { ChevronLeft } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 
+import { APP_VERSION } from '@/lib/app-version';
+
 import { FaqItem } from './FaqItem';
 import { QUESTIONS } from './questions';
 
@@ -60,6 +62,9 @@ export function FaqPage() {
           <FaqItem key={item.id} item={item} />
         ))}
       </div>
+      <p className='pt-2 text-center text-xs text-muted-foreground'>
+        Versión {APP_VERSION}
+      </p>
     </div>
   );
 }
