@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { expectNoSeriousViolations } from './axe';
 import { createSnapshot } from '../src/domain';
+import { reloadAsNewSession } from './install';
 import { sampleGroups, seedDocument, seedGroups } from './seed';
 import { snapshotPath } from './snapshot-link';
 import { skipViewerSheet } from './viewer';
@@ -37,6 +38,32 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto('/');
       await expect(
         page.getByRole('heading', { name: 'Mis grupos' })
+      ).toBeVisible();
+      await expectNoSeriousViolations(page);
+    });
+
+    test('Mis grupos con la invitación a instalar y su guía', async ({
+      page,
+    }) => {
+      await seedGroups(page, sampleGroups());
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'userAgent', {
+          get: () =>
+            'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+        });
+      });
+      await page.goto('/');
+      await reloadAsNewSession(page);
+      await expect(
+        page.getByRole('heading', {
+          name: '¿Quieres Divizy como app en tu teléfono?',
+        })
+      ).toBeVisible();
+      await expectNoSeriousViolations(page);
+
+      await page.getByRole('button', { name: 'Ver cómo' }).click();
+      await expect(
+        page.getByRole('dialog', { name: 'Agregar Divizy a tu inicio' })
       ).toBeVisible();
       await expectNoSeriousViolations(page);
     });
