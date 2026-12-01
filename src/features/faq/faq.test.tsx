@@ -60,10 +60,7 @@ describe('Preguntas frecuentes', () => {
     const link = await screen.findByRole('link', {
       name: /revisarlo en GitHub/,
     });
-    expect(link).toHaveAttribute(
-      'href',
-      'https://github.com/nicosmico/dividy-frontend'
-    );
+    expect(link).toHaveAttribute('href', 'https://github.com/nicosmico/divizy');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     expect(link).toHaveAccessibleName(
