@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 
 import { ResponsiveDialog } from '@/components/responsive-dialog';
 import { Button } from '@/components/ui/button';
-import { stepsFor } from './guide-steps';
+import { guideFor } from './guide-steps';
 import { useInstallPlatform } from './install-store';
 
 async function copyLink() {
@@ -16,7 +16,7 @@ async function copyLink() {
   }
 }
 
-/** "Agregar Divizy a tu inicio": the steps for this device. */
+/** "Instala Divizy como app": the steps for this browser. */
 export function InstallGuide({
   open,
   onOpenChange,
@@ -25,14 +25,19 @@ export function InstallGuide({
   onOpenChange: (open: boolean) => void;
 }) {
   const platform = useInstallPlatform();
-  const steps = stepsFor(platform);
+  const guide = guideFor(platform);
+  const steps = guide?.steps ?? [];
+  const description =
+    platform === 'in-app'
+      ? 'Sin tienda de apps: se agrega desde el navegador y se abre como cualquier app.'
+      : `Estás en ${guide?.browser ?? 'tu navegador'}: son ${steps.length} pasos, sin tienda de apps.`;
 
   return (
     <ResponsiveDialog
       open={open}
       onOpenChange={onOpenChange}
-      title='Agregar Divizy a tu inicio'
-      description='Sin tienda de apps: se agrega desde el navegador y se abre como cualquier app.'
+      title='Instala Divizy como app'
+      description={description}
     >
       <div className='grid grid-cols-[minmax(0,1fr)] gap-4 pb-2'>
         {platform === 'in-app' ? (
@@ -56,7 +61,15 @@ export function InstallGuide({
                   >
                     {index + 1}
                   </span>
-                  <span className='pt-0.5'>{step.text}</span>
+                  <span className='pt-0.5'>
+                    {step.text}
+                    {step.icon && (
+                      <step.icon
+                        aria-hidden='true'
+                        className='ml-1.5 inline size-4 align-[-3px] text-muted-foreground'
+                      />
+                    )}
+                  </span>
                 </p>
                 {step.image && (
                   <img

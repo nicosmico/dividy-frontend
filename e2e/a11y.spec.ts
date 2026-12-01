@@ -63,7 +63,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
       await page.getByRole('button', { name: 'Ver cómo' }).click();
       await expect(
-        page.getByRole('dialog', { name: 'Agregar Divizy a tu inicio' })
+        page.getByRole('dialog', { name: 'Instala Divizy como app' })
       ).toBeVisible();
       await expectNoSeriousViolations(page);
     });

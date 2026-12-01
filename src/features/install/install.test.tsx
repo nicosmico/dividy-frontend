@@ -177,26 +177,39 @@ describe('ícono del encabezado', () => {
       await screen.findByRole('button', { name: 'Instalar app' })
     );
     const dialog = await screen.findByRole('dialog', {
-      name: 'Agregar Divizy a tu inicio',
+      name: 'Instala Divizy como app',
     });
+    expect(dialog).toHaveAccessibleDescription(
+      'Estás en Safari: son 3 pasos, sin tienda de apps.'
+    );
     const steps = within(dialog).getAllByRole('listitem');
     expect(steps).toHaveLength(3);
-    expect(steps[1]).toHaveTextContent('Elige «Agregar a inicio».');
+    expect(steps[1]).toHaveTextContent(
+      'Desliza hacia abajo y toca «Agregar a inicio».'
+    );
     expect(within(dialog).queryByRole('img')).not.toBeInTheDocument();
   });
 });
 
 describe('guía por plataforma', () => {
   it.each([
-    [IPHONE_CHROME, 'Toca el botón Compartir, al lado de la dirección.', 3],
-    [ANDROID_FIREFOX, 'Abre el menú ⋮ del navegador.', 2],
-  ])('%#: pasos propios', async (userAgent, firstStep, count) => {
+    [
+      IPHONE_CHROME,
+      'Toca el botón Compartir, en la barra de la dirección.',
+      3,
+      'Chrome',
+    ],
+    [ANDROID_FIREFOX, 'Abre el menú del navegador.', 2, 'tu navegador'],
+  ])('%#: pasos propios', async (userAgent, firstStep, count, browser) => {
     setUserAgent(userAgent);
     const { user } = renderWithProviders();
     await user.click(
       await screen.findByRole('button', { name: 'Instalar app' })
     );
     const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveAccessibleDescription(
+      `Estás en ${browser}: son ${count} pasos, sin tienda de apps.`
+    );
     const steps = within(dialog).getAllByRole('listitem');
     expect(steps).toHaveLength(count);
     expect(steps[0]).toHaveTextContent(firstStep);
@@ -234,7 +247,7 @@ describe('tarjeta en Mis grupos', () => {
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Ver cómo' }));
     expect(
-      await screen.findByRole('dialog', { name: 'Agregar Divizy a tu inicio' })
+      await screen.findByRole('dialog', { name: 'Instala Divizy como app' })
     ).toBeInTheDocument();
   });
 
@@ -341,7 +354,7 @@ describe('Preguntas frecuentes', () => {
       })
     );
     expect(
-      await screen.findByRole('dialog', { name: 'Agregar Divizy a tu inicio' })
+      await screen.findByRole('dialog', { name: 'Instala Divizy como app' })
     ).toBeInTheDocument();
   });
 

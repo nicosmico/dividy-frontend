@@ -151,11 +151,13 @@ test.describe('Instalar como app (iPhone Safari: pasos a mano)', () => {
 
     await icon.click();
     const dialog = page.getByRole('dialog', {
-      name: 'Agregar Divizy a tu inicio',
+      name: 'Instala Divizy como app',
     });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('listitem')).toHaveCount(3);
-    await expect(dialog.getByText('Elige «Agregar a inicio».')).toBeVisible();
+    await expect(
+      dialog.getByText('Desliza hacia abajo y toca «Agregar a inicio».')
+    ).toBeVisible();
     expect(await noOverflow()).toBe(true);
   });
 
@@ -166,7 +168,7 @@ test.describe('Instalar como app (iPhone Safari: pasos a mano)', () => {
     await expect(page.getByRole('heading', { name: CARD_TITLE })).toBeVisible();
     await page.getByRole('button', { name: 'Ver cómo' }).click();
     await expect(
-      page.getByRole('dialog', { name: 'Agregar Divizy a tu inicio' })
+      page.getByRole('dialog', { name: 'Instala Divizy como app' })
     ).toBeVisible();
   });
 });
