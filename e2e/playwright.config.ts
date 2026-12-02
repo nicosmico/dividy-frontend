@@ -102,6 +102,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
+    // A fixed version so screenshots are the same everywhere.
+    env: { APP_VERSION: '2026.01.01.1' },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

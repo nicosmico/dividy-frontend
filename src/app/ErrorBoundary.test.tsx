@@ -27,6 +27,8 @@ function renderWith(error: Error) {
   );
 }
 
+vi.mock('@/lib/app-version', () => ({ APP_VERSION: '2026.12.01.2' }));
+
 const staleChunk = new TypeError(
   'Failed to fetch dynamically imported module: /assets/balances-old.js'
 );
@@ -62,5 +64,13 @@ describe('ErrorBoundary', () => {
       screen.getByRole('heading', { name: 'Algo salió mal' })
     ).toBeInTheDocument();
     expect(reloadForNewVersion).not.toHaveBeenCalled();
+    expect(screen.getByText('Versión 2026.12.01.2')).toBeInTheDocument();
+  });
+
+  it('la pantalla de nueva versión también dice la versión', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.mocked(reloadForNewVersion).mockReturnValue(false);
+    renderWith(staleChunk);
+    expect(screen.getByText('Versión 2026.12.01.2')).toBeInTheDocument();
   });
 });

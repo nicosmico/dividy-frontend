@@ -1,8 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { currentPath, renderWithProviders } from '@/test/render-with-providers';
 import { QUESTIONS } from './questions';
+
+vi.mock('@/lib/app-version', () => ({ APP_VERSION: '2026.12.01.2' }));
 
 describe('Preguntas frecuentes', () => {
   it('muestra el título y las 8 preguntas como ítems expandibles', async () => {
@@ -29,6 +31,11 @@ describe('Preguntas frecuentes', () => {
     expect(QUESTIONS.map((q) => q.question)).toEqual(
       [...items].map((item) => item.querySelector('summary')?.textContent)
     );
+  });
+
+  it('al final dice la versión de la app', async () => {
+    renderWithProviders(undefined, { route: '/preguntas' });
+    expect(await screen.findByText('Versión 2026.12.01.2')).toBeInTheDocument();
   });
 
   it('abre y cierra una pregunta al tocarla', async () => {

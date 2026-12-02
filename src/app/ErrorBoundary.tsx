@@ -3,6 +3,7 @@ import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router';
 
 import { Button } from '@/components/ui/button';
+import { APP_VERSION } from '@/lib/app-version';
 
 import { isChunkLoadError, reloadForNewVersion } from './stale-chunks';
 
@@ -75,6 +76,7 @@ export function ErrorScreen({
         <Button size='lg' onClick={() => window.location.reload()}>
           Recargar
         </Button>
+        <p className='text-xs text-muted-foreground'>Versión {APP_VERSION}</p>
       </div>
     );
   }
@@ -93,6 +95,7 @@ export function ErrorScreen({
           Volver al inicio
         </Link>
       </Button>
+      <p className='text-xs text-muted-foreground'>Versión {APP_VERSION}</p>
     </div>
   );
 }
