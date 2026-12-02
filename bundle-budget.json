@@ -18,7 +18,7 @@
     "example-group.js": 700,
     "expenses.js": 13400,
     "explanation.js": 8300,
-    "faq.js": 3000,
+    "faq.js": 3200,
     "focus.js": 50700,
     "groups.js": 4900,
     "index.css": 11000,
@@ -28,7 +28,7 @@
     "play.js": 300,
     "responsive-dialog.js": 12800,
     "select.js": 7800,
-    "share.js": 5300,
+    "share.js": 6100,
     "workbox-window.prod.es5.js": 2500
   }
 }

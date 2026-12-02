@@ -8,12 +8,14 @@ import { ViewerProvider } from '@/features/groups/data';
 import { EntityIcon } from '@/features/icons';
 import { ViewerSheet } from '@/features/members';
 import { SnapshotViewProvider } from '@/hooks/snapshot-view-provider';
+import { CopySnapshotButton } from './CopySnapshotButton';
 import { SnapshotBanner } from './SnapshotBanner';
 import { ViewingAs } from './ViewingAs';
 
 /**
  * Read-only view of a snapshot: the banner, the title, the actions of this
- * kind of view ("Guardar en mi celular" or "Eliminar captura"), the tabs
+ * kind of view ("Guardar en mi celular" or "Eliminar captura"), "Hacer una
+ * copia editable", the tabs
  * Gastos and Saldos (no Miembros) and the active tab. The tabs are the same
  * components as a group's: they read `useSnapshotView()` and hide what edits.
  *
@@ -47,6 +49,7 @@ export function SnapshotView({
           </div>
           <ViewingAs />
           {actions}
+          <CopySnapshotButton snapshot={snapshot} />
           <TabNav
             tabs={[
               { to: { pathname: 'expenses', hash }, label: 'Gastos' },

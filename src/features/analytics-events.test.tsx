@@ -87,6 +87,24 @@ describe('eventos de medición en la app', () => {
     expect(sentText()).not.toMatch(/Carla|Ana|Beto/);
   });
 
+  it('hacer una copia editable mide snapshot_copied, sin propiedades', async () => {
+    const snapshot = createSnapshot(debts(), '2026-11-24T15:00:00.000Z');
+    const { user } = renderWithProviders(undefined, {
+      route: '/shared/g1',
+      snapshots: [snapshot],
+      viewers: { [`snapshot:${snapshot.sourceGroupId}`]: { none: true } },
+    });
+    await user.click(
+      await screen.findByRole('button', { name: 'Hacer una copia editable' })
+    );
+    await user.click(
+      await screen.findByRole('button', { name: 'Hacer copia' })
+    );
+    await screen.findByText(/Copia creada/);
+    expect(track).toHaveBeenCalledWith('snapshot_copied');
+    expect(sentText()).not.toMatch(/Casa de Marcelo|Supermercado|Ana/);
+  });
+
   it('copiar el resumen mide summary_shared y share_link_created', async () => {
     const { user } = renderWithProviders(undefined, {
       route: '/groups/g1/balances',

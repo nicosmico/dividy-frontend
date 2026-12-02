@@ -16,7 +16,7 @@ test.describe('Preguntas frecuentes', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Preguntas frecuentes' })
     ).toBeVisible();
-    await expect(page.locator('main details')).toHaveCount(9);
+    await expect(page.locator('main details')).toHaveCount(10);
   });
 
   test('«¿Divizy mide algo?» explica la medición anónima', async ({ page }) => {

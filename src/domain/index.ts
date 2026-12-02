@@ -158,3 +158,10 @@ export {
   type ViewerScope,
   type ViewerStatus,
 } from './viewer';
+export {
+  COPY_SUFFIX,
+  copyName,
+  copySnapshotAsGroup,
+  type CopySnapshotOptions,
+  type SnapshotCopy,
+} from './copy-snapshot';

@@ -31,6 +31,7 @@ export interface AnalyticsEvents {
   payment_recorded: undefined;
   share_link_created: undefined;
   shared_link_opened: undefined;
+  snapshot_copied: undefined;
   summary_shared: undefined;
   install_card_shown: undefined;
   install_card_dismissed: undefined;
@@ -53,6 +54,7 @@ export const ALLOWED_EVENT_NAMES: ReadonlySet<string> = new Set<string>([
   'payment_recorded',
   'share_link_created',
   'shared_link_opened',
+  'snapshot_copied',
   'summary_shared',
   'install_card_shown',
   'install_card_dismissed',

@@ -73,6 +73,24 @@ export const QUESTIONS: readonly Question[] = [
     ),
   },
   {
+    id: 'editar-compartido',
+    question: '¿Puedo editar un grupo que me compartieron?',
+    answer: (
+      <>
+        <p>
+          Sí: abre el link y toca «Hacer una copia editable». Se crea un grupo
+          nuevo en tu teléfono con los gastos y pagos de esa captura, y ahí
+          puedes cambiar lo que quieras.
+        </p>
+        <p>
+          Es una copia aparte, sin sincronización: lo que cambies no le llega a
+          quien te compartió el link, y lo que cambie esa persona no aparece en
+          tu copia. Para ver sus cambios, pídele un link nuevo.
+        </p>
+      </>
+    ),
+  },
+  {
     id: 'costo',
     question: '¿Necesito cuenta? ¿Cuesta algo?',
     answer: <p>No y no. Divizy es gratis, sin cuentas y sin anuncios.</p>,
