@@ -16,7 +16,7 @@ test.describe('Preguntas frecuentes', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Preguntas frecuentes' })
     ).toBeVisible();
-    await expect(page.locator('main details')).toHaveCount(7);
+    await expect(page.locator('main details')).toHaveCount(8);
   });
 
   test('el ícono del encabezado abre las preguntas', async ({ page }) => {

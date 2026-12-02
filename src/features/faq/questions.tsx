@@ -1,6 +1,8 @@
 import { ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { FaqInstallAnswer } from '@/features/install';
+
 export interface Question {
   /** Stable slug: `/preguntas#<id>` opens and scrolls to the question. */
   id: string;
@@ -62,6 +64,11 @@ export const QUESTIONS: readonly Question[] = [
         en el tuyo. Para que otros vean un grupo, compártelo con un link.
       </p>
     ),
+  },
+  {
+    id: 'instalar',
+    question: '¿Se puede instalar como app?',
+    answer: <FaqInstallAnswer />,
   },
   {
     id: 'cuentas',
