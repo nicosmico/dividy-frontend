@@ -10,6 +10,13 @@ test('crear grupo, administrar miembros, persistir tras recargar y eliminar el g
     page.getByRole('heading', { name: 'Divide gastos sin enredos' })
   ).toBeVisible();
   await expect(page.getByText('Pesos, dólares, euros y más.')).toBeVisible();
+  await expect(
+    page.getByRole('list', { name: 'Por qué Divizy' }).getByRole('listitem')
+  ).toHaveText([
+    'Gratis, sin anuncios',
+    'Sin cuentas ni registro',
+    'Tus grupos se quedan en tu teléfono',
+  ]);
 
   // Create a group with 3 members.
   await page.getByRole('link', { name: 'Crear mi primer grupo' }).click();

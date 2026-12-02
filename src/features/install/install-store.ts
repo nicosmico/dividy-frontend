@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { track } from '@/lib/analytics';
+import { track, type InstallSource } from '@/lib/analytics';
 import { detectInstallPlatform, type InstallPlatform } from './platform';
 
 /** The (non-standard) event Chromium fires when the app can be installed. */
@@ -57,13 +57,16 @@ export function isStandaloneNow(): boolean {
  * Shows the browser's install dialog. `prompt()` works once per event, so the
  * event is cleared first (the platform then falls back to the manual steps).
  */
-export async function promptInstall(): Promise<void> {
+export async function promptInstall(source: InstallSource): Promise<void> {
   const event = state.deferred;
   if (!event) return;
   setState({ ...state, deferred: null });
   try {
     await event.prompt();
-    await event.userChoice;
+    const { outcome } = await event.userChoice;
+    // The answer to the browser's dialog, not yet an install: that is
+    // `app_installed` (appinstalled) once the browser confirms it.
+    track('install_prompt_answered', { outcome, source });
   } catch {
     // Already used or blocked: nothing to do.
   }

@@ -3,6 +3,9 @@ import type { CurrencyCode, SplitType } from '@/domain';
 /** Where the person tapped "install". */
 export type InstallSource = 'header' | 'card' | 'faq';
 
+/** What the person chose in the browser's install dialog. */
+export type InstallOutcome = 'accepted' | 'dismissed';
+
 /**
  * Same values as `InstallPlatform` (features/install). Repeated here so `lib`
  * does not import a feature: the compiler checks the install code passes
@@ -34,8 +37,17 @@ export interface AnalyticsEvents {
   summary_shared: undefined;
   install_card_shown: undefined;
   install_card_dismissed: undefined;
-  install_started: { platform: InstallPlatformName; source: InstallSource };
+  /** Tapped install (or opened the guide): interest, not an install. */
+  install_clicked: { platform: InstallPlatformName; source: InstallSource };
+  /** The browser's install dialog was answered (Android / Chromium). */
+  install_prompt_answered: {
+    outcome: InstallOutcome;
+    source: InstallSource;
+  };
+  /** The browser confirmed the install (`appinstalled`; Chromium only). */
   app_installed: undefined;
+  /** First run in standalone mode on this device (also works on iPhone). */
+  first_opened_as_app: undefined;
 }
 
 export type AnalyticsEventName = keyof AnalyticsEvents;
@@ -56,8 +68,10 @@ export const ALLOWED_EVENT_NAMES: ReadonlySet<string> = new Set<string>([
   'summary_shared',
   'install_card_shown',
   'install_card_dismissed',
-  'install_started',
+  'install_clicked',
+  'install_prompt_answered',
   'app_installed',
+  'first_opened_as_app',
 ] satisfies (AnalyticsEventName | '$exception')[]);
 
 /** Properties added to every event, from the device (see `getUsageContext`). */

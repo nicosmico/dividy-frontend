@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { Gift, Plus, Smartphone, UserRoundX } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 
@@ -10,6 +10,13 @@ import {
   buildExampleGroup,
   LazyExplanationPlayer,
 } from '@/features/explanation';
+
+/** Why it is safe to try Divizy (decision 234): true to the FAQ and ADR 0012. */
+const STRENGTHS = [
+  { icon: Gift, text: 'Gratis, sin anuncios' },
+  { icon: UserRoundX, text: 'Sin cuentas ni registro' },
+  { icon: Smartphone, text: 'Tus grupos se quedan en tu teléfono' },
+] as const;
 
 const WELCOME_QUESTIONS = ['datos', 'compartir', 'costo'];
 
@@ -38,8 +45,25 @@ export function Welcome() {
             <Plus aria-hidden='true' /> Crear mi primer grupo
           </Link>
         </Button>
-        <p className='text-center text-sm text-muted-foreground'>
-          Pesos, dólares, euros y más. Tus datos se guardan en este dispositivo.
+        <ul
+          aria-label='Por qué Divizy'
+          className='mt-2 grid gap-2 text-sm text-foreground'
+        >
+          {STRENGTHS.map(({ icon: Icon, text }) => (
+            <li key={text} className='flex items-center gap-2.5'>
+              <Icon
+                aria-hidden='true'
+                className='size-4 shrink-0 text-muted-foreground'
+              />
+              {text}
+            </li>
+          ))}
+        </ul>
+        <p className='text-sm text-muted-foreground'>
+          Pesos, dólares, euros y más.{' '}
+          <HelpLink to='/preguntas#datos' className='inline'>
+            ¿Dónde se guardan mis datos?
+          </HelpLink>
         </p>
       </div>
       <h2 className='mt-2 text-sm font-semibold'>

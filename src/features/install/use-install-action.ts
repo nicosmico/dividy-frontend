@@ -22,8 +22,8 @@ export function useInstallAction(source: InstallSource): {
     platform,
     invitable: canInvite(platform),
     start: () => {
-      track('install_started', { platform, source });
-      if (platform === 'android-prompt') void promptInstall();
+      track('install_clicked', { platform, source });
+      if (platform === 'android-prompt') void promptInstall(source);
       else setGuideOpen(true);
     },
     guideOpen,
