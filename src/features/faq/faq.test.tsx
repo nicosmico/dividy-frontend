@@ -16,9 +16,10 @@ describe('Preguntas frecuentes', () => {
       screen.getByText('Lo que más nos preguntan sobre Divizy.')
     ).toBeInTheDocument();
     const items = document.querySelectorAll('main details');
-    expect(items).toHaveLength(8);
+    expect(items).toHaveLength(9);
     expect([...items].map((item) => item.id)).toEqual([
       'datos',
+      'medicion',
       'compartir',
       'costo',
       'otro-telefono',

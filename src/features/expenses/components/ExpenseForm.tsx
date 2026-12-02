@@ -48,6 +48,7 @@ import {
 } from '@/features/groups/data';
 import { EntityIcon } from '@/features/icons';
 import { MemberAvatar, useMemberMoods } from '@/features/members';
+import { track } from '@/lib/analytics';
 import { todayLocal } from '@/lib/dates';
 import { plural } from '@/lib/plural';
 import { cn } from '@/lib/utils';
@@ -291,6 +292,12 @@ export function ExpenseForm({ group, expense, onDone }: ExpenseFormProps) {
         : addExpense(g, { ...fields, id: newExpenseId, createdAt: now() })
     );
     if (result.ok) {
+      if (!expense) {
+        track('expense_added', {
+          split_mode: fields.split.type,
+          member_count: result.value.members.length,
+        });
+      }
       toast.success(expense ? 'Gasto actualizado' : 'Gasto agregado');
       onDone();
       return;

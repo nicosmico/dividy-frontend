@@ -66,7 +66,7 @@ src/
     balances/          BalancesTab: PaidVsShareChart ("Gastó vs. su parte" con `PaidShareRow` de explanation, tramos con tooltip, leyenda, tabla y botón "Ver cómo se calculó" que abre la animación en un PageDialog a pantalla completa en móvil), BalancesTab ordena: estado con "Compartir resumen", transferencias, pagos y "Detalle", SuggestedTransfers ("Marcar como pagado"), MemberBalances (desglose),
                        PaymentsList, ShareSummaryButton (compartir o copiar el resumen, con el link de solo lectura y el aviso de privacidad)
   hooks/               use-media-query, use-theme (tema claro/oscuro; ver docs/design-system.md), use-snapshot-view (`useSnapshotView()` / `useReadOnly()`: contexto del modo solo lectura) y su `SnapshotViewProvider`
-  lib/                 utils (cn), dates (todayLocal, formatDate), plural, id, query-client,
+  lib/                 analytics/ (medición anónima con PostHog, ADR 0012: `track` y `captureError` tipados, cola, `before_send` que deja solo plantillas de ruta; nada de datos del grupo), utils (cn), dates (todayLocal, formatDate), plural, id, query-client,
                        focus (restoreFocusIfLost, MAIN_ID)
   test/                setup.ts, render-with-providers.tsx, test-providers.tsx
 ```

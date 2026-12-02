@@ -31,6 +31,7 @@ import {
 } from '@/features/groups/data';
 import { MemberAvatar, useMemberMoods } from '@/features/members';
 import { useReadOnly } from '@/hooks/use-snapshot-view';
+import { track } from '@/lib/analytics';
 import { todayLocal } from '@/lib/dates';
 
 /**
@@ -151,6 +152,7 @@ function ConfirmPayment({
       })
     );
     if (result.ok) {
+      track('payment_recorded');
       toast.success('Pago registrado');
       onClose();
     } else if (isInfrastructureError(result.error)) {

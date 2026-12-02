@@ -15,6 +15,7 @@ import {
   useShareLink,
   type ShareLink,
 } from '@/features/share';
+import { track } from '@/lib/analytics';
 import { formatDateTime } from '@/lib/dates';
 
 const PRIVACY_NOTICE =
@@ -43,9 +44,16 @@ export function ShareSummaryButton({
   const canShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
-  async function copy(text: string) {
+  /** One summary shared or copied; with the link when this browser can make one. */
+  function trackShared(hasLink: boolean) {
+    track('summary_shared');
+    if (hasLink) track('share_link_created');
+  }
+
+  async function copy(text: string, hasLink: boolean) {
     try {
       await navigator.clipboard.writeText(text);
+      trackShared(hasLink);
       toast.success('Resumen copiado');
     } catch {
       setFallbackText(text);
@@ -53,21 +61,23 @@ export function ShareSummaryButton({
   }
 
   /** Uses the prepared link; builds it now if the click came first. */
-  async function summaryText(): Promise<string> {
+  async function summaryText(): Promise<{ text: string; hasLink: boolean }> {
     const shareLink: ShareLink | null = link ?? (await build());
-    return formatGroupSummary(group, {
+    const text = formatGroupSummary(group, {
       asOf: snapshot ? formatDateTime(snapshot.takenAt) : undefined,
       link: shareLink?.url,
     });
+    return { text, hasLink: shareLink !== null };
   }
 
   async function share() {
-    const text = await summaryText();
+    const { text, hasLink } = await summaryText();
     try {
       await navigator.share({ title: `Resumen de ${group.name}`, text });
+      trackShared(hasLink);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return;
-      await copy(text);
+      await copy(text, hasLink);
     }
   }
 
@@ -78,7 +88,11 @@ export function ShareSummaryButton({
       <div className='grid gap-1.5'>
         <Button
           variant='outline'
-          onClick={() => void (canShare ? share() : summaryText().then(copy))}
+          onClick={() =>
+            void (canShare
+              ? share()
+              : summaryText().then((s) => copy(s.text, s.hasLink)))
+          }
         >
           <Icon /> {canShare ? 'Compartir resumen' : 'Copiar resumen'}
         </Button>

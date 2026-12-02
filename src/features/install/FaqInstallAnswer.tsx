@@ -5,7 +5,7 @@ import { useInstallAction } from './use-install-action';
 /** Answer of the FAQ question "¿Se puede instalar como app?". */
 export function FaqInstallAnswer() {
   const { platform, invitable, start, guideOpen, setGuideOpen } =
-    useInstallAction();
+    useInstallAction('faq');
   return (
     <>
       <p>

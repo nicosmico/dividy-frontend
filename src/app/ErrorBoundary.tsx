@@ -3,6 +3,7 @@ import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { Link, useLocation } from 'react-router';
 
 import { Button } from '@/components/ui/button';
+import { captureError } from '@/lib/analytics';
 import { APP_VERSION } from '@/lib/app-version';
 
 import { isChunkLoadError, reloadForNewVersion } from './stale-chunks';
@@ -29,6 +30,7 @@ class Boundary extends Component<BoundaryProps, BoundaryState> {
   componentDidCatch(error: Error, info: ErrorInfo) {
     // A screen from an older version of Divizy: reload to get the new one.
     if (isChunkLoadError(error) && reloadForNewVersion()) return;
+    captureError(error);
     console.error(error, info.componentStack);
   }
 

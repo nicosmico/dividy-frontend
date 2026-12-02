@@ -31,6 +31,28 @@ export const QUESTIONS: readonly Question[] = [
           «datos de sitios»), tus grupos se borran. Si usas Divizy en otro
           navegador, empiezas de cero.
         </p>
+        <p>
+          Lo único que sale de tu dispositivo es una medición anónima de uso,
+          sin nombres ni montos; la explicamos en «¿Divizy mide algo?».
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'medicion',
+    question: '¿Divizy mide algo?',
+    answer: (
+      <>
+        <p>
+          Sí, de forma anónima y solo para mejorar la app: contamos cómo se usa
+          Divizy (por ejemplo, cuántos grupos se crean) y los errores que
+          aparecen, para saber qué arreglar primero.
+        </p>
+        <p>
+          Nunca enviamos nombres, montos ni el contenido de tus grupos. No
+          usamos cookies, no sabemos quién eres y nada de esto te sigue a otros
+          sitios.
+        </p>
       </>
     ),
   },
