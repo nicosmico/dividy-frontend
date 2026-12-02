@@ -121,9 +121,9 @@ Los saldos y transferencias **no se persisten**: siempre se derivan de gastos y 
 - **Versión:** `scripts/app-version.mjs` calcula `AAAA.MM.DD.N` en el build (decisión 232); se lee desde `src/lib/app-version.ts` y se muestra en las Preguntas frecuentes y en las pantallas de error.
 - iOS: `apple-touch-icon` y los meta `apple-mobile-web-app-*` están en `index.html`.
 
-## Pasar a backend (futuro)
+## Si algún día hubiera backend
 
-Implementar `HttpGroupRepository` con el mismo puerto, pasar los tests de contrato y cambiarlo en el provider. Probablemente convenga mover las operaciones del dominio al servidor también; como son funciones puras, se pueden reutilizar tal cual.
+La Fase 5 (backend) está descartada (decisión 234 de `docs/PLAN.md`); esto queda como nota de diseño. Implementar `HttpGroupRepository` con el mismo puerto, pasar los tests de contrato y cambiarlo en el provider. Probablemente convenga mover las operaciones del dominio al servidor también; como son funciones puras, se pueden reutilizar tal cual.
 
 ## API del dominio
 
