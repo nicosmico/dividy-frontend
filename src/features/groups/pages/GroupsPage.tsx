@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { InstallCard } from '@/features/install';
 import { SharedWithMeSection, useSnapshots } from '@/features/share';
 import { GroupCard } from '../components/GroupCard';
 import { Welcome } from '../components/Welcome';
@@ -38,6 +39,7 @@ export function GroupsPage() {
           </Link>
         </Button>
       </div>
+      <InstallCard hasExpenses={groups.some((g) => g.expenses.length > 0)} />
       {groups.length === 0 ? (
         <p className='text-muted-foreground'>
           Aún no tienes grupos propios. Crea uno para empezar.

@@ -1,14 +1,18 @@
 import { Suspense } from 'react';
 import { CircleHelp } from 'lucide-react';
-import { Link, Outlet } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 
 import { DivizyLogo } from '@/components/divizy-logo';
 import { PageFallback } from '@/components/page-fallback';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { InstallHeaderButton } from '@/features/install';
 import { MAIN_ID } from '@/lib/focus';
 
 export function AppHeader() {
+  // Whoever opens a shared link is only looking: no install invitations there.
+  const { pathname } = useLocation();
+  const isSnapshot = pathname === '/shared' || pathname.startsWith('/shared/');
   return (
     <header className='mx-auto flex h-16 w-full max-w-lg items-center px-4'>
       <Link
@@ -19,6 +23,7 @@ export function AppHeader() {
         Divizy
       </Link>
       <div className='-mr-2 ml-auto flex items-center'>
+        {!isSnapshot && <InstallHeaderButton />}
         <Button asChild variant='ghost' size='icon'>
           <Link to='/preguntas' aria-label='Preguntas frecuentes'>
             <CircleHelp aria-hidden='true' />
