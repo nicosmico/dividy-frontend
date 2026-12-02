@@ -11,6 +11,7 @@ import {
   type NewMemberInput,
   type Result,
 } from '@/domain';
+import { track } from '@/lib/analytics';
 import { groupKeys, viewerKeys } from './query-keys';
 import { useServices } from './services';
 
@@ -184,6 +185,10 @@ export function useCreateGroup() {
         return { ok: false, error: SAVE_FAILED };
       }
       await queryClient.invalidateQueries({ queryKey: groupKeys.all });
+      track('group_created', {
+        currency: result.value.currency,
+        member_count: result.value.members.length,
+      });
       return result;
     },
   });

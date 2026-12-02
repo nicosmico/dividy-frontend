@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router';
 
 import { Skeleton } from '@/components/ui/skeleton';
+import { track } from '@/lib/analytics';
 import type { Result, Snapshot } from '@/domain';
 import { InvalidLink } from '../components/SnapshotMessages';
 import { SaveSnapshotControls } from '../components/SaveSnapshotControls';
@@ -36,6 +37,10 @@ function useDecodedSnapshot(hash: string): Result<Snapshot> | null {
 export function LinkSnapshotPage() {
   const { hash } = useLocation();
   const result = useDecodedSnapshot(hash);
+  const opened = result?.ok === true;
+  useEffect(() => {
+    if (opened) track('shared_link_opened');
+  }, [opened, hash]);
 
   if (!result) {
     return (

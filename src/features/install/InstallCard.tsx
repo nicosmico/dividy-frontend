@@ -1,8 +1,9 @@
 import { Smartphone } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { track } from '@/lib/analytics';
 import { LazyInstallGuide } from './LazyInstallGuide';
 import {
   dismissInvite,
@@ -20,14 +21,18 @@ import { useInstallAction } from './use-install-action';
  */
 export function InstallCard({ hasExpenses }: { hasExpenses: boolean }) {
   const { platform, invitable, start, guideOpen, setGuideOpen } =
-    useInstallAction();
+    useInstallAction('card');
   const [eligibleByHistory] = useState(
     () => readVisits() >= MIN_VISITS && !isDismissed()
   );
   const [dismissed, setDismissed] = useState(false);
 
-  if (!invitable || !hasExpenses || !eligibleByHistory || dismissed)
-    return null;
+  const visible = invitable && hasExpenses && eligibleByHistory && !dismissed;
+  useEffect(() => {
+    if (visible) track('install_card_shown');
+  }, [visible]);
+
+  if (!visible) return null;
 
   return (
     <>
@@ -57,6 +62,7 @@ export function InstallCard({ hasExpenses }: { hasExpenses: boolean }) {
             variant='ghost'
             onClick={() => {
               dismissInvite();
+              track('install_card_dismissed');
               setDismissed(true);
             }}
           >

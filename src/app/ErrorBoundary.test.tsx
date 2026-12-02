@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { captureError } from '@/lib/analytics';
 import { ErrorBoundary } from './ErrorBoundary';
 import { reloadForNewVersion } from './stale-chunks';
 
@@ -27,6 +28,7 @@ function renderWith(error: Error) {
   );
 }
 
+vi.mock('@/lib/analytics', () => ({ captureError: vi.fn() }));
 vi.mock('@/lib/app-version', () => ({ APP_VERSION: '2026.12.01.2' }));
 
 const staleChunk = new TypeError(
@@ -36,6 +38,7 @@ const staleChunk = new TypeError(
 describe('ErrorBoundary', () => {
   afterEach(() => {
     vi.mocked(reloadForNewVersion).mockReset();
+    vi.mocked(captureError).mockReset();
   });
 
   it('si falta un archivo de una versión anterior, recarga la página', () => {
@@ -72,5 +75,20 @@ describe('ErrorBoundary', () => {
     vi.mocked(reloadForNewVersion).mockReturnValue(false);
     renderWith(staleChunk);
     expect(screen.getByText('Versión 2026.12.01.2')).toBeInTheDocument();
+  });
+
+  it('un error de verdad se informa a la medición, con el error tal cual', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const error = new Error('boom');
+    renderWith(error);
+    expect(captureError).toHaveBeenCalledOnce();
+    expect(captureError).toHaveBeenCalledWith(error);
+  });
+
+  it('si recarga por una versión nueva, no es un error: no se informa', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.mocked(reloadForNewVersion).mockReturnValue(true);
+    renderWith(staleChunk);
+    expect(captureError).not.toHaveBeenCalled();
   });
 });

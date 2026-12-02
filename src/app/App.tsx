@@ -6,6 +6,7 @@ import {
   LocalStorageStore,
   LocalStorageViewerRepository,
 } from '@/data';
+import { PageviewTracker } from './PageviewTracker';
 import { AppProviders } from './providers';
 import { AppRoutes } from './router';
 
@@ -24,6 +25,7 @@ export function App() {
       viewerRepository={viewerRepository}
     >
       <BrowserRouter>
+        <PageviewTracker />
         <AppRoutes />
       </BrowserRouter>
     </AppProviders>

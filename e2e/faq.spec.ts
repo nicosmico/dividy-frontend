@@ -16,7 +16,17 @@ test.describe('Preguntas frecuentes', () => {
     await expect(
       page.getByRole('heading', { level: 1, name: 'Preguntas frecuentes' })
     ).toBeVisible();
-    await expect(page.locator('main details')).toHaveCount(8);
+    await expect(page.locator('main details')).toHaveCount(9);
+  });
+
+  test('«¿Divizy mide algo?» explica la medición anónima', async ({ page }) => {
+    await page.goto('/preguntas#medicion');
+    const item = page.locator('details#medicion');
+    await expect(item).toHaveAttribute('open', '');
+    await expect(
+      item.getByText('Nunca enviamos nombres, montos')
+    ).toBeVisible();
+    await expect(item.getByText('No usamos cookies')).toBeVisible();
   });
 
   test('el ícono del encabezado abre las preguntas', async ({ page }) => {

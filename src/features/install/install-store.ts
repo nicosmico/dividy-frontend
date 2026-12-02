@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
+import { track } from '@/lib/analytics';
 import { detectInstallPlatform, type InstallPlatform } from './platform';
 
 /** The (non-standard) event Chromium fires when the app can be installed. */
@@ -34,7 +35,10 @@ export function captureInstallPrompt(target: Window = window): () => void {
     event.preventDefault();
     setState({ ...state, deferred: event as BeforeInstallPromptEvent });
   };
-  const onInstalled = () => setState({ deferred: null, installed: true });
+  const onInstalled = () => {
+    setState({ deferred: null, installed: true });
+    track('app_installed');
+  };
   target.addEventListener('beforeinstallprompt', onPrompt);
   target.addEventListener('appinstalled', onInstalled);
   return () => {
@@ -42,6 +46,11 @@ export function captureInstallPrompt(target: Window = window): () => void {
     target.removeEventListener('appinstalled', onInstalled);
     setState({ deferred: null, installed: false });
   };
+}
+
+/** Whether this page runs as an installed app (the `appinstalled` event counts too). */
+export function isStandaloneNow(): boolean {
+  return isStandalone(state.installed);
 }
 
 /**

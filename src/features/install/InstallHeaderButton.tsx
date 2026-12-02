@@ -6,7 +6,8 @@ import { useInstallAction } from './use-install-action';
 
 /** Header icon: install now (prompt) or open the guide. Nothing when it does not apply. */
 export function InstallHeaderButton() {
-  const { invitable, start, guideOpen, setGuideOpen } = useInstallAction();
+  const { invitable, start, guideOpen, setGuideOpen } =
+    useInstallAction('header');
   if (!invitable) return null;
   return (
     <>

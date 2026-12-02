@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { track, type InstallSource } from '@/lib/analytics';
 import { promptInstall, useInstallPlatform } from './install-store';
 import { canInvite, type InstallPlatform } from './platform';
 
@@ -8,7 +9,7 @@ import { canInvite, type InstallPlatform } from './platform';
  * dialog; anywhere else, open the guide. `guideOpen` / `setGuideOpen` drive
  * `<InstallGuide>`.
  */
-export function useInstallAction(): {
+export function useInstallAction(source: InstallSource): {
   platform: InstallPlatform;
   invitable: boolean;
   start: () => void;
@@ -21,6 +22,7 @@ export function useInstallAction(): {
     platform,
     invitable: canInvite(platform),
     start: () => {
+      track('install_started', { platform, source });
       if (platform === 'android-prompt') void promptInstall();
       else setGuideOpen(true);
     },
