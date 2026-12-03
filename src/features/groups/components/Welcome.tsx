@@ -10,6 +10,7 @@ import {
   buildExampleGroup,
   LazyExplanationPlayer,
 } from '@/features/explanation';
+import { HeroScene } from './HeroScene';
 
 /** Why it is safe to try Divizy (decision 234): true to the FAQ and ADR 0012. */
 const STRENGTHS = [
@@ -53,6 +54,7 @@ export function Welcome() {
         className='flex min-h-[calc(100svh-4rem)] flex-col'
       >
         <div className='my-auto grid gap-6 py-6'>
+          <HeroScene group={example} />
           <div className='grid gap-2 text-center'>
             <h1
               id='bienvenida-titulo'

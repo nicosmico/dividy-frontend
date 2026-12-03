@@ -58,3 +58,16 @@ test('el ejemplo parte recién cuando entra en pantalla', async ({ page }) => {
   await page.getByRole('button', { name: 'Ver cómo funciona' }).click();
   await expect(player).toHaveAttribute('data-step', '1', { timeout: 8000 });
 });
+
+test('en un iPhone SE (375x667) caben las caritas, el botón y la pista', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  await expect(
+    page.getByRole('link', { name: 'Crear mi primer grupo' })
+  ).toBeInViewport({ ratio: 1 });
+  await expect(
+    page.getByRole('button', { name: 'Ver cómo funciona' })
+  ).toBeInViewport({ ratio: 1 });
+});
