@@ -189,20 +189,21 @@
     }
   }
 
+  /* Scale, not opacity: a half-transparent coin fails text contrast (axe). */
   @keyframes hero-coin {
     0%,
     15% {
       left: 37%;
-      opacity: 0;
+      transform: scale(0);
     }
     25%,
     75% {
-      opacity: 1;
+      transform: scale(1);
     }
     85%,
     100% {
       left: 63%;
-      opacity: 0;
+      transform: scale(0);
     }
   }
 }
