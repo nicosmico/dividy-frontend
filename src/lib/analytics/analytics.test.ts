@@ -251,10 +251,15 @@ describe('tipos', () => {
     analytics.track('payment_recorded');
     analytics.track('group_created', { currency: 'CLP', member_count: 2 });
     analytics.track('expense_added', { split_mode: 'exact', member_count: 4 });
-    analytics.track('install_started', {
+    analytics.track('install_clicked', {
       platform: 'ios-safari',
       source: 'card',
     });
+    analytics.track('install_prompt_answered', {
+      outcome: 'accepted',
+      source: 'header',
+    });
+    analytics.track('first_opened_as_app');
 
     // @ts-expect-error: no existe ese evento
     analytics.track('algo_inventado');
@@ -276,6 +281,6 @@ describe('tipos', () => {
     // @ts-expect-error: la moneda es un código válido
     analytics.track('group_created', { currency: 'Pesos', member_count: 2 });
     // @ts-expect-error: faltan propiedades
-    analytics.track('install_started', { platform: 'ios-safari' });
+    analytics.track('install_clicked', { platform: 'ios-safari' });
   });
 });

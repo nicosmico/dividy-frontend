@@ -51,11 +51,11 @@ describe('medición de la invitación a instalar', () => {
     expect(track).not.toHaveBeenCalledWith('install_card_shown');
   });
 
-  it('«Ver cómo» de la tarjeta mide install_started con la plataforma y el origen', async () => {
+  it('«Ver cómo» de la tarjeta mide install_clicked con la plataforma y el origen', async () => {
     window.localStorage.setItem(VISITS_KEY, '2');
     const { user } = renderWithProviders(undefined, { groups: [group()] });
     await user.click(await screen.findByRole('button', { name: 'Ver cómo' }));
-    expect(track).toHaveBeenCalledWith('install_started', {
+    expect(track).toHaveBeenCalledWith('install_clicked', {
       platform: 'ios-safari',
       source: 'card',
     });
@@ -66,7 +66,7 @@ describe('medición de la invitación a instalar', () => {
     await user.click(
       await screen.findByRole('button', { name: 'Instalar app' })
     );
-    expect(track).toHaveBeenCalledWith('install_started', {
+    expect(track).toHaveBeenCalledWith('install_clicked', {
       platform: 'ios-safari',
       source: 'header',
     });
@@ -84,11 +84,54 @@ describe('medición de la invitación a instalar', () => {
         })
       )
     );
-    expect(track).toHaveBeenCalledWith('install_started', {
+    expect(track).toHaveBeenCalledWith('install_clicked', {
       platform: 'ios-safari',
       source: 'faq',
     });
   });
+
+  it('un clic solo no mide app_installed ni first_opened_as_app', async () => {
+    const { user } = renderWithProviders();
+    await user.click(
+      await screen.findByRole('button', { name: 'Instalar app' })
+    );
+    expect(vi.mocked(track).mock.calls.map(([name]) => name)).toEqual([
+      'install_clicked',
+    ]);
+  });
+
+  it.each(['accepted', 'dismissed'] as const)(
+    'la respuesta «%s» del diálogo del navegador mide install_prompt_answered',
+    async (outcome) => {
+      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+        'Mozilla/5.0 (Linux; Android 14) Chrome/126 Mobile Safari/537.36'
+      );
+      const event = new Event('beforeinstallprompt', { cancelable: true });
+      Object.assign(event, {
+        prompt: vi.fn().mockResolvedValue(undefined),
+        userChoice: Promise.resolve({ outcome }),
+      });
+      const { user } = renderWithProviders();
+      act(() => {
+        window.dispatchEvent(event);
+      });
+      await user.click(
+        await screen.findByRole('button', { name: 'Instalar app' })
+      );
+      await vi.waitFor(() =>
+        expect(track).toHaveBeenCalledWith('install_prompt_answered', {
+          outcome,
+          source: 'header',
+        })
+      );
+      expect(track).toHaveBeenCalledWith('install_clicked', {
+        platform: 'android-prompt',
+        source: 'header',
+      });
+      // Answering the dialog is not the browser confirming the install.
+      expect(track).not.toHaveBeenCalledWith('app_installed');
+    }
+  );
 
   it('appinstalled mide app_installed', () => {
     act(() => {

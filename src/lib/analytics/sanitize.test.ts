@@ -228,6 +228,7 @@ describe('sanitizeEvent', () => {
     '$set',
     '$feature_flag_called',
     '$snapshot',
+    'install_started',
     'algo_inventado',
   ])('descarta el evento %s, que no es nuestro', (event) => {
     expect(sanitizeEvent({ event, properties: {} }, VERSION)).toBeNull();
@@ -245,8 +246,10 @@ describe('sanitizeEvent', () => {
     'summary_shared',
     'install_card_shown',
     'install_card_dismissed',
-    'install_started',
+    'install_clicked',
+    'install_prompt_answered',
     'app_installed',
+    'first_opened_as_app',
   ])('deja pasar %s y le pone app y version', (event) => {
     const result = sanitizeEvent({ event, properties: {} }, VERSION);
     expect(result?.properties).toMatchObject({

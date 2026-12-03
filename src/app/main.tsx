@@ -7,6 +7,7 @@ import {
   captureInstallPrompt,
   getUsageContext,
   recordVisit,
+  trackFirstOpenAsApp,
 } from '@/features/install';
 import { initAnalytics } from '@/lib/analytics';
 import { registerServiceWorker } from './pwa';
@@ -26,3 +27,4 @@ createRoot(document.getElementById('root')!).render(
 registerServiceWorker();
 // After rendering: posthog-js (if enabled at all) downloads when the browser is idle.
 initAnalytics(getUsageContext);
+trackFirstOpenAsApp();

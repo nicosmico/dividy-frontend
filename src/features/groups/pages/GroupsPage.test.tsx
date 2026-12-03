@@ -13,11 +13,22 @@ describe('Mis grupos', () => {
     expect(
       await screen.findByRole('region', { name: /Ejemplo animado/ })
     ).toBeInTheDocument();
+    const strengths = within(
+      screen.getByRole('list', { name: 'Por qué Divizy' })
+    );
     expect(
-      screen.getByText(
-        'Pesos, dólares, euros y más. Tus datos se guardan en este dispositivo.'
-      )
+      strengths.getAllByRole('listitem').map((item) => item.textContent)
+    ).toEqual([
+      'Gratis, sin anuncios',
+      'Sin cuentas ni registro',
+      'Tus grupos se quedan en tu teléfono',
+    ]);
+    expect(
+      screen.getByText(/Pesos, dólares, euros y más\./)
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: '¿Dónde se guardan mis datos?' })
+    ).toHaveAttribute('href', '/preguntas#datos');
     await user.click(
       screen.getByRole('link', { name: 'Crear mi primer grupo' })
     );
