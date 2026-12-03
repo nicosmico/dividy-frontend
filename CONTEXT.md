@@ -83,6 +83,10 @@ Texto que resume miembros, gastos y transferencias sugeridas de un grupo, pensad
 Copia fija de un grupo en un momento (`takenAt`): nombre, miembros con su cara, gastos y pagos. Se abre con un link y solo se puede mirar; los cambios que se hagan después en el grupo original no aparecen. Se identifica por el grupo del que salió (`sourceGroupId`); de cada grupo se guarda a lo más la captura más nueva. Vive aparte de los grupos propios ("Compartidos conmigo · solo lectura").
 _Avoid_: Copia, export, backup
 
+**Editable copy** (Copia editable):
+Un grupo propio y nuevo creado a partir de una Snapshot cuando la persona toca "Hacer una copia editable" (ADR 0013). Tiene ids nuevos y el nombre de la captura más " (copia)", y se puede editar como cualquier grupo. Es aparte: lo que cambia la persona no llega a quien compartió el link, ni lo que cambie esa persona aparece en la copia (no hay sincronización). La captura queda igual.
+_Avoid_: Fork, duplicar, importar, sincronizar
+
 ### Eliminar miembros
 
 **Activity** (Movimientos):

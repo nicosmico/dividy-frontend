@@ -7,7 +7,7 @@ import { QUESTIONS } from './questions';
 vi.mock('@/lib/app-version', () => ({ APP_VERSION: '2026.12.01.2' }));
 
 describe('Preguntas frecuentes', () => {
-  it('muestra el título y las 8 preguntas como ítems expandibles', async () => {
+  it('muestra el título y las 10 preguntas como ítems expandibles', async () => {
     renderWithProviders(undefined, { route: '/preguntas' });
     expect(
       await screen.findByRole('heading', { name: 'Preguntas frecuentes' })
@@ -16,11 +16,12 @@ describe('Preguntas frecuentes', () => {
       screen.getByText('Lo que más nos preguntan sobre Divizy.')
     ).toBeInTheDocument();
     const items = document.querySelectorAll('main details');
-    expect(items).toHaveLength(9);
+    expect(items).toHaveLength(10);
     expect([...items].map((item) => item.id)).toEqual([
       'datos',
       'medicion',
       'compartir',
+      'editar-compartido',
       'costo',
       'otro-telefono',
       'instalar',

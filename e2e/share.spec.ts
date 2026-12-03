@@ -249,6 +249,10 @@ test('compartir por link: abrir sin datos, solo lectura, guardar, actualizar, av
 
   // Save it: it goes to "Compartidos conmigo" and survives a reload.
   await other.getByRole('button', { name: 'Guardar en mi celular' }).click();
+  await other
+    .getByRole('dialog', { name: '¿Guardar esta captura en tu celular?' })
+    .getByRole('button', { name: 'Guardar', exact: true })
+    .click();
   await expect(other.getByText('Captura guardada en Mis grupos')).toBeVisible();
   await expect(other.getByText('Ya está guardada en Mis grupos')).toBeVisible();
   await expect(
@@ -285,6 +289,10 @@ test('compartir por link: abrir sin datos, solo lectura, guardar, actualizar, av
   ).toBeVisible();
   await other
     .getByRole('button', { name: 'Actualizar captura guardada' })
+    .click();
+  await other
+    .getByRole('dialog', { name: '¿Actualizar la captura guardada?' })
+    .getByRole('button', { name: 'Actualizar', exact: true })
     .click();
   await expect(other.getByText('Captura actualizada')).toBeVisible();
   await expect(other.getByText('Ya está guardada en Mis grupos')).toBeVisible();
@@ -417,6 +425,10 @@ test('un documento v3 (sin capturas) se migra a v4 al guardar una captura, sin p
   );
   await skipViewerSheet(page);
   await page.getByRole('button', { name: 'Guardar en mi celular' }).click();
+  await page
+    .getByRole('dialog', { name: '¿Guardar esta captura en tu celular?' })
+    .getByRole('button', { name: 'Guardar', exact: true })
+    .click();
   await expect(page.getByText('Captura guardada en Mis grupos')).toBeVisible();
 
   const stored = await page.evaluate(() =>
