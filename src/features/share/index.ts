@@ -15,6 +15,7 @@ export {
   useSnapshots,
   type SaveSnapshotOutcome,
 } from './data/snapshot-queries';
+export { useCopySnapshot } from './data/copy-snapshot';
 export { SharedWithMeSection } from './components/SharedWithMeSection';
 export { LinkSnapshotPage, RedirectToExpenses } from './pages/LinkSnapshotPage';
 export { SavedSnapshotPage } from './pages/SavedSnapshotPage';

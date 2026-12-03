@@ -242,6 +242,7 @@ describe('sanitizeEvent', () => {
     'payment_recorded',
     'share_link_created',
     'shared_link_opened',
+    'snapshot_copied',
     'summary_shared',
     'install_card_shown',
     'install_card_dismissed',
