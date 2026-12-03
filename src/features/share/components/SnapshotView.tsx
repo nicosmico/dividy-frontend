@@ -13,10 +13,10 @@ import { SnapshotBanner } from './SnapshotBanner';
 import { ViewingAs } from './ViewingAs';
 
 /**
- * Read-only view of a snapshot: the banner, the title, the actions of this
- * kind of view ("Guardar en mi celular" or "Eliminar captura"), "Hacer una
- * copia editable", the tabs
- * Gastos and Saldos (no Miembros) and the active tab. The tabs are the same
+ * Read-only view of a snapshot: the banner, the title, the tabs Gastos and
+ * Saldos (no Miembros), the active tab and, at the end, the actions of this
+ * kind of view ("Guardar en mi celular" or "Eliminar captura") and "Hacer una
+ * copia editable", so the content comes first. The tabs are the same
  * components as a group's: they read `useSnapshotView()` and hide what edits.
  *
  * The tab links keep the hash of the URL, because a snapshot opened from a
@@ -48,8 +48,6 @@ export function SnapshotView({
             </h1>
           </div>
           <ViewingAs />
-          {actions}
-          <CopySnapshotButton snapshot={snapshot} />
           <TabNav
             tabs={[
               { to: { pathname: 'expenses', hash }, label: 'Gastos' },
@@ -59,6 +57,13 @@ export function SnapshotView({
           <Suspense fallback={<PageFallback />}>
             <Outlet context={group} />
           </Suspense>
+          <section
+            aria-label='Acciones de la captura'
+            className='mt-4 flex flex-col gap-3 border-t border-border/60 pt-6'
+          >
+            {actions}
+            <CopySnapshotButton snapshot={snapshot} />
+          </section>
           <ViewerSheet />
         </div>
       </ViewerProvider>
