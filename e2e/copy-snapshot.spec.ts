@@ -105,6 +105,10 @@ test.describe('Copia editable de una captura', () => {
     await seedViewers(page, { 'snapshot:g1': { none: true } });
     await page.goto(snapshotPath(sampleGroups()[0], TAKEN));
     await page.getByRole('button', { name: 'Guardar en mi celular' }).click();
+    await page
+      .getByRole('dialog', { name: '¿Guardar esta captura en tu celular?' })
+      .getByRole('button', { name: 'Guardar', exact: true })
+      .click();
     await expect(
       page.getByText('Ya está guardada en Mis grupos')
     ).toBeVisible();

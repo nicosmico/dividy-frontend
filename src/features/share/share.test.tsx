@@ -336,8 +336,31 @@ describe('link inválido', () => {
   });
 });
 
+/** Opens "Guardar en mi celular" (or "Actualizar captura guardada") and confirms in its dialog. */
+async function confirmSave(
+  user: ReturnType<typeof renderWithProviders>['user'],
+  { update = false } = {}
+) {
+  await user.click(
+    await screen.findByRole('button', {
+      name: update ? 'Actualizar captura guardada' : 'Guardar en mi celular',
+    })
+  );
+  const dialog = await screen.findByRole('dialog', {
+    name: update
+      ? '¿Actualizar la captura guardada?'
+      : '¿Guardar esta captura en tu celular?',
+  });
+  await user.click(
+    within(dialog).getByRole('button', {
+      name: update ? 'Actualizar' : 'Guardar',
+    })
+  );
+  return dialog;
+}
+
 describe('guardar la captura', () => {
-  it('"Guardar en mi celular" la guarda y avisa', async () => {
+  it('"Guardar en mi celular" explica qué se guarda, la guarda y avisa', async () => {
     const snapshot = snapshotAt(TAKEN);
     const { user, snapshotRepository } = renderWithProviders(undefined, {
       viewers: QUIET,
@@ -346,6 +369,12 @@ describe('guardar la captura', () => {
     await user.click(
       await screen.findByRole('button', { name: 'Guardar en mi celular' })
     );
+    const dialog = await screen.findByRole('dialog', {
+      name: '¿Guardar esta captura en tu celular?',
+    });
+    expect(dialog).toHaveTextContent('Es solo para ver: no se puede editar.');
+    expect(dialog).toHaveTextContent('No se actualiza sola.');
+    await user.click(within(dialog).getByRole('button', { name: 'Guardar' }));
     expect(
       await screen.findByText('Captura guardada en Mis grupos')
     ).toBeInTheDocument();
@@ -363,9 +392,7 @@ describe('guardar la captura', () => {
       viewers: QUIET,
       route: await linkRoute(snapshotAt(TAKEN)),
     });
-    await user.click(
-      await screen.findByRole('button', { name: 'Guardar en mi celular' })
-    );
+    await confirmSave(user);
     await screen.findByText('Captura guardada en Mis grupos');
     expect(await repository.list()).toEqual([]);
   });
@@ -381,6 +408,15 @@ describe('guardar la captura', () => {
     ).not.toBeInTheDocument();
     await user.click(
       await screen.findByRole('button', { name: 'Actualizar captura guardada' })
+    );
+    const dialog = await screen.findByRole('dialog', {
+      name: '¿Actualizar la captura guardada?',
+    });
+    expect(dialog).toHaveAccessibleDescription(
+      `Reemplaza la que tienes guardada, del ${formatDateTime(TAKEN)}, por esta, del ${formatDateTime(NEWER)}. Sigue siendo solo para ver.`
+    );
+    await user.click(
+      within(dialog).getByRole('button', { name: 'Actualizar' })
     );
     expect(await screen.findByText('Captura actualizada')).toBeInTheDocument();
     expect((await snapshotRepository.list()).map((s) => s.takenAt)).toEqual([
@@ -441,14 +477,12 @@ describe('guardar la captura', () => {
       route: await linkRoute(snapshotAt(TAKEN)),
     });
     vi.spyOn(snapshotRepository, 'save').mockRejectedValue(new Error('full'));
-    await user.click(
-      await screen.findByRole('button', { name: 'Guardar en mi celular' })
-    );
+    const dialog = await confirmSave(user);
     expect(
       await screen.findByText(/No pudimos guardar la captura/)
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Guardar en mi celular' })
+      within(dialog).getByRole('button', { name: 'Guardar' })
     ).toBeEnabled();
   });
 });
