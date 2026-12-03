@@ -124,14 +124,14 @@ test('el interruptor de "Editar grupo" enciende los pagos y se bloquea con pagos
   );
 });
 
-test('Mis grupos: apagado dice el total, encendido dice el estado', async ({
+test('Mis grupos: apagado no muestra estado, encendido sí', async ({
   page,
 }) => {
   await seedGroups(page, [asado()]);
   await page.goto('/');
 
   const card = page.getByRole('link', { name: /Asado/ });
-  await expect(card.getByText('Total: $45.000')).toBeVisible();
+  await expect(card.getByText('$45.000')).toBeVisible();
   await expect(card.getByText(/Pendiente|Al día/)).toHaveCount(0);
 
   await card.click();

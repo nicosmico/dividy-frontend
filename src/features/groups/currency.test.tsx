@@ -187,7 +187,8 @@ describe('tarjeta de Mis grupos', () => {
     const card = (
       await screen.findByRole('heading', { name: 'Miami' })
     ).closest('a')!;
-    expect(flat(card.textContent)).toContain('Total: US$12,50 USD');
+    expect(flat(card.textContent)).toContain('US$12,50USD');
+    expect(card.textContent).not.toContain('Total');
     expect(card.textContent).not.toContain('Pendiente');
   });
 

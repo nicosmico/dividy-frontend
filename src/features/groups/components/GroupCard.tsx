@@ -21,7 +21,7 @@ export function GroupCard({ group }: { group: Group }) {
   const hidden = group.members.length - shown.length;
   const count = group.members.length;
   const pending = getPendingAmount(group);
-  // Without "Registrar pagos" (ADR 0014) the card is about what was spent, not what is owed.
+  // Without "Registrar pagos" (ADR 0014) there is no status: the total above is enough.
   const recording = isRecordingPayments(group);
   const moods = useMemberMoods(group);
 
@@ -37,16 +37,14 @@ export function GroupCard({ group }: { group: Group }) {
             <h2 className='min-w-0 text-lg font-semibold break-words'>
               {group.name}
             </h2>
-            {recording && (
-              <p className='shrink-0 text-lg font-semibold tabular-nums'>
-                {formatAmount(getTotalSpent(group), group.currency)}
-                {group.currency !== DEFAULT_CURRENCY && (
-                  <span className='ml-1.5 text-xs font-medium text-muted-foreground'>
-                    {group.currency}
-                  </span>
-                )}
-              </p>
-            )}
+            <p className='shrink-0 text-lg font-semibold tabular-nums'>
+              {formatAmount(getTotalSpent(group), group.currency)}
+              {group.currency !== DEFAULT_CURRENCY && (
+                <span className='ml-1.5 text-xs font-medium text-muted-foreground'>
+                  {group.currency}
+                </span>
+              )}
+            </p>
           </div>
         </div>
         <div className='flex items-center justify-between gap-3'>
@@ -71,10 +69,8 @@ export function GroupCard({ group }: { group: Group }) {
         </div>
         <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5'>
           {!recording ? (
-            <p className='text-sm font-medium text-muted-foreground tabular-nums'>
-              Total: {formatAmount(getTotalSpent(group), group.currency)}
-              {group.currency !== DEFAULT_CURRENCY && ` ${group.currency}`}
-            </p>
+            // No status: without payments the group never gets "Al día".
+            <span />
           ) : pending === 0 ? (
             <Badge variant='accent'>Al día</Badge>
           ) : (

@@ -121,7 +121,8 @@ describe('Mis grupos', () => {
     renderWithProviders(undefined, { groups: [group] });
 
     const item = (await screen.findAllByRole('listitem'))[0];
-    expect(within(item).getByText('Total: $45.000')).toBeInTheDocument();
+    expect(within(item).getByText('$45.000')).toBeInTheDocument();
+    expect(within(item).queryByText(/Total/)).not.toBeInTheDocument();
     expect(within(item).queryByText(/Pendiente/)).not.toBeInTheDocument();
     expect(within(item).queryByText('Al día')).not.toBeInTheDocument();
   });
