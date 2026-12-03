@@ -212,6 +212,7 @@ export function groupArb(
         id: 'g1',
         name: 'Grupo',
         currency: code,
+        recordPayments: payments.length > 0,
         members,
         expenses,
         payments,

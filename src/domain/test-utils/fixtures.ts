@@ -64,14 +64,17 @@ export function makeGroup(options: {
   payments?: PaymentSpec[];
   name?: string;
   currency?: CurrencyCode;
+  recordPayments?: boolean;
 }): Group {
+  const payments = (options.payments ?? []).map(makePayment);
   return {
     id: 'g1',
     name: options.name ?? 'Grupo',
     currency: options.currency ?? 'CLP',
+    recordPayments: options.recordPayments ?? payments.length > 0,
     members: members(...options.members),
     expenses: (options.expenses ?? []).map(makeExpense),
-    payments: (options.payments ?? []).map(makePayment),
+    payments,
     createdAt: NOW,
     updatedAt: NOW,
   };

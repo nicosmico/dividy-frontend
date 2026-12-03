@@ -17,6 +17,7 @@ afterEach(() => {
 const debts = () =>
   makeGroup({
     name: 'Casa de Marcelo',
+    recordPayments: true,
     members: ['Ana', 'Beto', 'Carla'],
     expenses: [
       {

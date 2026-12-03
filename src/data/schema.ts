@@ -18,6 +18,9 @@ import { z } from 'zod';
  * are, and a saved snapshot without one reads as CLP (`default` below).
  */
 export const CURRENT_VERSION = 4;
+// `recordPayments` (ADR 0014) was added the same way: a missing value reads as
+// `false` (`default` in `groupSchema`), so the version stays at 4 and a group
+// with payments behaves as on anyway (`isRecordingPayments`).
 
 const isoTimestamp = z.string().min(1);
 const dateString = z.string();
@@ -82,6 +85,7 @@ export const groupSchema = z
     id: z.string().min(1),
     name: z.string(),
     currency: z.enum(CURRENCY_CODES),
+    recordPayments: z.boolean().default(false),
     members: z.array(memberSchema),
     expenses: z.array(expenseSchema),
     payments: z.array(paymentSchema),

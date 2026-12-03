@@ -7,6 +7,7 @@ import {
   formatAmount,
   getPendingAmount,
   getTotalSpent,
+  isRecordingPayments,
   type Group,
 } from '@/domain';
 import { EntityIcon } from '@/features/icons';
@@ -20,6 +21,8 @@ export function GroupCard({ group }: { group: Group }) {
   const hidden = group.members.length - shown.length;
   const count = group.members.length;
   const pending = getPendingAmount(group);
+  // Without "Registrar pagos" (ADR 0014) the card is about what was spent, not what is owed.
+  const recording = isRecordingPayments(group);
   const moods = useMemberMoods(group);
 
   return (
@@ -34,14 +37,16 @@ export function GroupCard({ group }: { group: Group }) {
             <h2 className='min-w-0 text-lg font-semibold break-words'>
               {group.name}
             </h2>
-            <p className='shrink-0 text-lg font-semibold tabular-nums'>
-              {formatAmount(getTotalSpent(group), group.currency)}
-              {group.currency !== DEFAULT_CURRENCY && (
-                <span className='ml-1.5 text-xs font-medium text-muted-foreground'>
-                  {group.currency}
-                </span>
-              )}
-            </p>
+            {recording && (
+              <p className='shrink-0 text-lg font-semibold tabular-nums'>
+                {formatAmount(getTotalSpent(group), group.currency)}
+                {group.currency !== DEFAULT_CURRENCY && (
+                  <span className='ml-1.5 text-xs font-medium text-muted-foreground'>
+                    {group.currency}
+                  </span>
+                )}
+              </p>
+            )}
           </div>
         </div>
         <div className='flex items-center justify-between gap-3'>
@@ -65,7 +70,12 @@ export function GroupCard({ group }: { group: Group }) {
           </p>
         </div>
         <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5'>
-          {pending === 0 ? (
+          {!recording ? (
+            <p className='text-sm font-medium text-muted-foreground tabular-nums'>
+              Total: {formatAmount(getTotalSpent(group), group.currency)}
+              {group.currency !== DEFAULT_CURRENCY && ` ${group.currency}`}
+            </p>
+          ) : pending === 0 ? (
             <Badge variant='accent'>Al día</Badge>
           ) : (
             <Badge variant='negative'>

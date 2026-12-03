@@ -95,6 +95,7 @@ describe('migrateLegacyData', () => {
       id: 'n1',
       name: 'Mi grupo',
       currency: 'CLP',
+      recordPayments: false,
       members: [
         { id: 'm1', name: 'Ana', avatar: { color: 0, seed: 'm1' } },
         { id: 'm2', name: 'Beto', avatar: { color: 1, seed: 'm2' } },

@@ -67,6 +67,10 @@ _Avoid_: Simplified debt, transaction, deuda simplificada
 Dinero que un miembro efectivamente le transfirió a otro para saldar deudas. Se registra (por ejemplo, al marcar una transferencia sugerida como pagada) y afecta los saldos. En el desglose de un miembro aparecen como "Más los pagos que envió" y "Menos los pagos que recibió"; nunca se mezclan con "Gastó", que es solo lo que pagó en gastos.
 _Avoid_: Settlement, transfer (para el hecho registrado), reembolso
 
+**Record payments** (Registrar pagos):
+Ajuste del grupo (`recordPayments`, apagado por defecto, ADR 0014) que decide si se pueden anotar **Payments**: con él apagado, Saldos solo muestra las **Suggested Transfers** (sin «Marcar como pagado» ni lista de pagos) y la tarjeta de Mis grupos dice «Total: $X». Un grupo que ya tiene pagos siempre cuenta como encendido y no se puede apagar hasta eliminarlos. En una **Snapshot** no viaja: se registran pagos si la captura los tiene, y la **Editable copy** nace encendida solo en ese caso.
+_Avoid_: Modo pagos, liquidar, settle
+
 **Covered expense** (Gasto ya saldado):
 Gasto que ya existía cuando se registró algún pago del grupo (hay un pago creado después que él). Editarlo o eliminarlo puede cambiar saldos que la gente ya dio por cerrados, por eso la app avisa antes.
 _Avoid_: Closed expense, gasto cerrado

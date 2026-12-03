@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 import { expectNoSeriousViolations } from './axe';
 import { createSnapshot } from '../src/domain';
+import { makeGroup } from '../src/domain/test-utils/fixtures';
+import { openEditGroup } from './payments';
 import { reloadAsNewSession } from './install';
 import { sampleGroups, seedDocument, seedGroups } from './seed';
 import { snapshotPath } from './snapshot-link';
@@ -138,6 +140,31 @@ for (const colorScheme of ['light', 'dark'] as const) {
         .first()
         .click();
       await expect(page.getByRole('alertdialog')).toBeVisible();
+      await expectNoSeriousViolations(page);
+    });
+
+    test('Saldos con la tarjeta de Registrar pagos y el interruptor', async ({
+      page,
+    }) => {
+      await seedGroups(page, [
+        makeGroup({
+          name: 'Asado',
+          members: ['Ana', 'Beto', 'Carla'],
+          expenses: [
+            { amount: 45000, payer: 'Ana', among: ['Ana', 'Beto', 'Carla'] },
+          ],
+        }),
+      ]);
+      await page.goto('/groups/g1/balances');
+      await expect(
+        page.getByRole('region', { name: '¿Van a ir pagando de a poco?' })
+      ).toBeVisible();
+      await expectNoSeriousViolations(page);
+
+      await openEditGroup(page);
+      await expect(
+        page.getByRole('switch', { name: 'Registrar pagos' })
+      ).toBeVisible();
       await expectNoSeriousViolations(page);
     });
 

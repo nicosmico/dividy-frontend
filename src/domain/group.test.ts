@@ -3,7 +3,11 @@ import {
   addExpense,
   addMember,
   addPayment,
+  canDisableRecordPayments,
   createGroup,
+  isRecordingPayments,
+  RECORD_PAYMENTS_LOCKED_MESSAGE,
+  setRecordPayments,
   getMemberRemovalImpact,
   getTotalSpent,
   removeExpense,
@@ -49,6 +53,7 @@ describe('createGroup', () => {
       id: 'g1',
       name: 'Viaje',
       currency: 'CLP',
+      recordPayments: false,
       members: members('A', 'B'),
       expenses: [],
       payments: [],
@@ -454,5 +459,63 @@ describe('mayúscula inicial en las operaciones', () => {
     expect(g.expenses[0].description).toBe('Pizza');
     g = value(updateExpense(g, 'e1', { ...fields, description: 'bebidas' }));
     expect(g.expenses[0].description).toBe('Bebidas');
+  });
+});
+
+describe('Registrar pagos (ADR 0014)', () => {
+  const base = (payments: boolean, recordPayments: boolean) =>
+    makeGroup({
+      members: ['A', 'B'],
+      recordPayments,
+      payments: payments ? [{ from: 'A', to: 'B', amount: 100 }] : [],
+    });
+
+  it.each([
+    ['sin pagos y apagado', false, false, false],
+    ['sin pagos y encendido', false, true, true],
+    ['con pagos y apagado en lo guardado', true, false, true],
+    ['con pagos y encendido', true, true, true],
+  ])('isRecordingPayments: %s', (_name, payments, flag, expected) => {
+    expect(isRecordingPayments(base(payments, flag))).toBe(expected);
+  });
+
+  it.each([
+    ['sin pagos', false, true],
+    ['con pagos', true, false],
+  ])('canDisableRecordPayments: %s', (_name, payments, expected) => {
+    expect(canDisableRecordPayments(base(payments, true))).toBe(expected);
+  });
+
+  it('createGroup parte con los pagos apagados', () => {
+    const group = unwrap(
+      createGroup({ id: 'g', name: 'Asado', members: members('A'), now: NOW })
+    );
+    expect(group.recordPayments).toBe(false);
+  });
+
+  it('setRecordPayments enciende y apaga cuando no hay pagos', () => {
+    const on = unwrap(setRecordPayments(base(false, false), true));
+    expect(on.recordPayments).toBe(true);
+    expect(unwrap(setRecordPayments(on, false)).recordPayments).toBe(false);
+  });
+
+  it('setRecordPayments no cambia nada si ya estaba así', () => {
+    const group = base(false, true);
+    expect(unwrap(setRecordPayments(group, true))).toBe(group);
+  });
+
+  it('no se puede apagar con pagos registrados', () => {
+    const result = setRecordPayments(base(true, true), false);
+    expect(result).toEqual({
+      ok: false,
+      error: {
+        code: 'record_payments_locked',
+        message: RECORD_PAYMENTS_LOCKED_MESSAGE,
+      },
+    });
+  });
+
+  it('con pagos, dejarlo encendido sí se acepta', () => {
+    expect(setRecordPayments(base(true, false), true).ok).toBe(true);
   });
 });

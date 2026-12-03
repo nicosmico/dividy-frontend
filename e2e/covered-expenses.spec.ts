@@ -10,6 +10,7 @@ import {
 } from '../src/domain';
 import { makeGroup } from '../src/domain/test-utils/fixtures';
 import { openTab } from './navigation';
+import { enablePayments } from './payments';
 import { skipViewerSheet } from './viewer';
 
 const MEMBERS = ['Ana', 'Beto', 'Carla'];
@@ -37,6 +38,7 @@ async function addExpense(page: Page, description: string, amount: number) {
 }
 
 async function settleEverything(page: Page) {
+  await enablePayments(page);
   await openTab(page, 'Saldos');
   const transfers = suggestTransfers(
     makeGroup({

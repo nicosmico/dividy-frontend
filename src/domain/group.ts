@@ -117,12 +117,42 @@ export function createGroup(input: CreateGroupInput): Result<Group> {
     id: input.id,
     name: name.value,
     currency,
+    recordPayments: false,
     members,
     expenses: [],
     payments: [],
     createdAt: input.now,
     updatedAt: input.now,
   });
+}
+
+export const RECORD_PAYMENTS_LOCKED_MESSAGE =
+  'Para apagarlo, primero elimina los pagos registrados.';
+
+/**
+ * Whether the group records Payments (ADR 0014): the setting is on, or the
+ * group already has payments (existing payments are never hidden).
+ */
+export function isRecordingPayments(
+  group: Pick<Group, 'recordPayments' | 'payments'>
+): boolean {
+  return group.recordPayments || group.payments.length > 0;
+}
+
+/** "Registrar pagos" can only be turned off while the group has no payments. */
+export function canDisableRecordPayments(
+  group: Pick<Group, 'payments'>
+): boolean {
+  return group.payments.length === 0;
+}
+
+/** Turns "Registrar pagos" on or off; off is refused while payments exist. */
+export function setRecordPayments(group: Group, value: boolean): Result<Group> {
+  if (!value && !canDisableRecordPayments(group)) {
+    return fail('record_payments_locked', RECORD_PAYMENTS_LOCKED_MESSAGE);
+  }
+  if (group.recordPayments === value) return ok(group);
+  return ok({ ...group, recordPayments: value });
 }
 
 export function renameGroup(group: Group, name: string): Result<Group> {

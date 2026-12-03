@@ -8,8 +8,9 @@ import { renderWithProviders } from '@/test/render-with-providers';
 const ROUTE = '/groups/g1/balances';
 
 /** Ana +5.166, Beto −1.833, Carla −3.333. Transfers: Carla → Ana 3.333, Beto → Ana 1.833. */
-function groupWithDebts() {
+function groupWithDebts(recordPayments = true) {
   return makeGroup({
+    recordPayments,
     members: ['Ana', 'Beto', 'Carla'],
     expenses: [
       {

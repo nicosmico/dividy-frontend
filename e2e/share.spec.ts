@@ -8,6 +8,7 @@ import {
 } from '@playwright/test';
 
 import { openTab } from './navigation';
+import { enablePayments } from './payments';
 import { sampleGroups, seedDocument } from './seed';
 import { snapshotToken } from './snapshot-link';
 import { makeGroup } from '../src/domain/test-utils/fixtures';
@@ -136,6 +137,7 @@ test('compartir por link: abrir sin datos, solo lectura, guardar, actualizar, av
     payer: 'Beto',
     without: ['Carla'],
   });
+  await enablePayments(page);
   await openTab(page, 'Saldos');
   await page
     .getByRole('button', { name: /^Marcar como pagado/ })

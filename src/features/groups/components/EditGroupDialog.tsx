@@ -8,9 +8,15 @@ import {
 } from '@/components/responsive-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { EntityIcon } from '@/features/icons';
 import {
   canChangeCurrency,
+  canDisableRecordPayments,
+  isRecordingPayments,
+  RECORD_PAYMENTS_LOCKED_MESSAGE,
+  setRecordPayments,
   changeCurrency,
   MAX_GROUP_NAME_LENGTH,
   renameGroup,
@@ -18,6 +24,7 @@ import {
   type CurrencyCode,
   type Group,
 } from '@/domain';
+import { track } from '@/lib/analytics';
 import { isInfrastructureError, useGroupOperation } from '../data';
 import { CurrencyField } from './CurrencyField';
 
@@ -57,19 +64,35 @@ function EditGroupForm({
     handleSubmit,
     setError,
     formState: { errors },
-  } = useForm<{ name: string; currency: CurrencyCode }>({
-    defaultValues: { name: group.name, currency: group.currency },
+  } = useForm<{
+    name: string;
+    currency: CurrencyCode;
+    recordPayments: boolean;
+  }>({
+    defaultValues: {
+      name: group.name,
+      currency: group.currency,
+      recordPayments: isRecordingPayments(group),
+    },
   });
   const draftName = useWatch({ control, name: 'name' });
 
   const locked = !canChangeCurrency(group);
+  const paymentsLocked = !canDisableRecordPayments(group);
 
-  const onSubmit = handleSubmit(async ({ name, currency }) => {
+  const onSubmit = handleSubmit(async ({ name, currency, recordPayments }) => {
     const result = await operation.run((g) => {
       const renamed = renameGroup(g, name);
-      return renamed.ok ? changeCurrency(renamed.value, currency) : renamed;
+      if (!renamed.ok) return renamed;
+      const changed = changeCurrency(renamed.value, currency);
+      return changed.ok
+        ? setRecordPayments(changed.value, recordPayments)
+        : changed;
     });
     if (result.ok) {
+      if (!isRecordingPayments(result.previous) && recordPayments) {
+        track('payments_enabled', { source: 'group_settings' });
+      }
       toast.success('Grupo actualizado');
       onDone();
     } else if (!isInfrastructureError(result.error)) {
@@ -116,6 +139,36 @@ function EditGroupForm({
             locked={locked}
             error={errors.currency?.message}
           />
+        )}
+      />
+      <Controller
+        control={control}
+        name='recordPayments'
+        render={({ field }) => (
+          <div className='grid gap-1.5'>
+            <div className='flex items-center justify-between gap-3'>
+              <Label htmlFor='group-record-payments'>Registrar pagos</Label>
+              {/* Radix adds a hidden checkbox inside a form and shifts it left by
+                  its own width: `relative` keeps it inside the row, not off the sheet. */}
+              <span className='relative inline-flex'>
+                <Switch
+                  id='group-record-payments'
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  disabled={paymentsLocked}
+                  aria-describedby='group-record-payments-hint'
+                />
+              </span>
+            </div>
+            <p
+              id='group-record-payments-hint'
+              className='text-sm text-muted-foreground'
+            >
+              Anota las transferencias que ya se hicieron para que los saldos
+              queden al día. Útil en viajes largos o en la casa.
+              {paymentsLocked && ` ${RECORD_PAYMENTS_LOCKED_MESSAGE}`}
+            </p>
+          </div>
         )}
       />
       <ResponsiveDialogFooter>

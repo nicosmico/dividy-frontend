@@ -3,6 +3,9 @@ import type { CurrencyCode, SplitType } from '@/domain';
 /** Where the person tapped "install". */
 export type InstallSource = 'header' | 'card' | 'faq';
 
+/** Where "Registrar pagos" was turned on. */
+export type PaymentsEnabledSource = 'balances_card' | 'group_settings';
+
 /** What the person chose in the browser's install dialog. */
 export type InstallOutcome = 'accepted' | 'dismissed';
 
@@ -32,6 +35,10 @@ export interface AnalyticsEvents {
   group_created: { currency: CurrencyCode; member_count: number };
   expense_added: { split_mode: SplitType; member_count: number };
   payment_recorded: undefined;
+  /** "Registrar pagos" turned on (ADR 0014), and from where. */
+  payments_enabled: { source: PaymentsEnabledSource };
+  /** "Ahora no" on the card that invites to turn it on. */
+  payments_card_dismissed: undefined;
   share_link_created: undefined;
   shared_link_opened: undefined;
   snapshot_copied: undefined;
@@ -64,6 +71,8 @@ export const ALLOWED_EVENT_NAMES: ReadonlySet<string> = new Set<string>([
   'group_created',
   'expense_added',
   'payment_recorded',
+  'payments_enabled',
+  'payments_card_dismissed',
   'share_link_created',
   'shared_link_opened',
   'snapshot_copied',

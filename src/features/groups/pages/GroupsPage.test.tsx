@@ -37,7 +37,11 @@ describe('Mis grupos', () => {
 
   it('lista los grupos del más reciente al más antiguo con miembros y total gastado', async () => {
     const old = {
-      ...makeGroup({ members: ['Ana', 'Beto'], name: 'Casa' }),
+      ...makeGroup({
+        members: ['Ana', 'Beto'],
+        name: 'Casa',
+        recordPayments: true,
+      }),
       id: 'old',
       updatedAt: '2026-01-10T10:00:00.000Z',
     };
@@ -45,6 +49,7 @@ describe('Mis grupos', () => {
       ...makeGroup({
         members: ['Ana', 'Beto', 'Caro'],
         name: 'Viaje',
+        recordPayments: true,
         expenses: [
           { amount: 12000, payer: 'Ana', among: ['Ana', 'Beto', 'Caro'] },
           { amount: 3000, payer: 'Beto', among: ['Ana', 'Beto'] },
@@ -75,7 +80,11 @@ describe('Mis grupos', () => {
 
   it('cada tarjeta muestra "Al día" o cuánto falta por saldar', async () => {
     const settled = {
-      ...makeGroup({ members: ['Ana', 'Beto'], name: 'Casa' }),
+      ...makeGroup({
+        members: ['Ana', 'Beto'],
+        name: 'Casa',
+        recordPayments: true,
+      }),
       id: 'settled',
       updatedAt: '2026-01-10T10:00:00.000Z',
     };
@@ -98,5 +107,40 @@ describe('Mis grupos', () => {
       within(items[0]).getByText('Pendiente: $5.666 por saldar')
     ).toBeInTheDocument();
     expect(within(items[1]).getByText('Al día')).toBeInTheDocument();
+  });
+
+  it('sin registrar pagos la tarjeta muestra el total, sin estado ni pendiente', async () => {
+    const group = {
+      ...makeGroup({
+        members: ['Ana', 'Beto'],
+        name: 'Asado',
+        expenses: [{ amount: 45_000, payer: 'Ana', among: ['Ana', 'Beto'] }],
+      }),
+      id: 'asado',
+    };
+    renderWithProviders(undefined, { groups: [group] });
+
+    const item = (await screen.findAllByRole('listitem'))[0];
+    expect(within(item).getByText('Total: $45.000')).toBeInTheDocument();
+    expect(within(item).queryByText(/Pendiente/)).not.toBeInTheDocument();
+    expect(within(item).queryByText('Al día')).not.toBeInTheDocument();
+  });
+
+  it('un grupo con pagos se comporta como si registrara pagos aunque no lo diga', async () => {
+    const group = {
+      ...makeGroup({
+        members: ['Ana', 'Beto', 'Caro'],
+        name: 'Viaje',
+        expenses: [
+          { amount: 10_000, payer: 'Ana', among: ['Ana', 'Beto', 'Caro'] },
+        ],
+        payments: [{ from: 'Beto', to: 'Ana', amount: 1000 }],
+      }),
+      recordPayments: false,
+    };
+    renderWithProviders(undefined, { groups: [group] });
+    expect(
+      await screen.findByText('Pendiente: $5.666 por saldar')
+    ).toBeInTheDocument();
   });
 });

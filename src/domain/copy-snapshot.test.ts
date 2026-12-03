@@ -199,6 +199,27 @@ describe('copySnapshotAsGroup', () => {
   });
 });
 
+describe('copySnapshotAsGroup y registrar pagos (ADR 0014)', () => {
+  it('la copia de una captura con pagos los registra', () => {
+    const snapshot = createSnapshot(
+      makeGroup({
+        members: ['A', 'B'],
+        payments: [{ from: 'A', to: 'B', amount: 100 }],
+      }),
+      COPIED_AT
+    );
+    expect(copyOf(snapshot).group.recordPayments).toBe(true);
+  });
+
+  it('la copia de una captura sin pagos nace con los pagos apagados', () => {
+    const snapshot = createSnapshot(
+      makeGroup({ members: ['A', 'B'], recordPayments: true }),
+      COPIED_AT
+    );
+    expect(copyOf(snapshot).group.recordPayments).toBe(false);
+  });
+});
+
 describe('copyName', () => {
   it.each([
     ['Viaje', 'Viaje (copia)'],

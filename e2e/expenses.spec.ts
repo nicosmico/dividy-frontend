@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { computeBalances, formatAmount, suggestTransfers } from '../src/domain';
 import { makeGroup } from '../src/domain/test-utils/fixtures';
 import { openTab } from './navigation';
+import { enablePayments } from './payments';
 import { seedGroups } from './seed';
 import { skipViewerSheet } from './viewer';
 
@@ -134,7 +135,8 @@ test('flujo completo: gastos, saldos exactos, marcar pagos y quedar al día', as
     await expect(mood).toHaveAttribute('data-mood', 'sad');
   }
 
-  // Mark every suggested transfer as paid.
+  // Payments are off by default: turn them on, then mark every transfer as paid.
+  await enablePayments(page);
   for (let remaining = transfers.length; remaining > 0; remaining--) {
     await page
       .getByRole('button', { name: /^Marcar como pagado/ })

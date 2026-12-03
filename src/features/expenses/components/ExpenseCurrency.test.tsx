@@ -277,6 +277,7 @@ describe('Saldos en USD', () => {
     ...makeGroup({
       members: ['Ana', 'Beto', 'Caro'],
       currency: 'USD',
+      recordPayments: true,
       expenses: [
         {
           id: 'e1',

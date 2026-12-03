@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card';
 import {
   describeViewerStatus,
   formatAmount,
+  isRecordingPayments,
   type CurrencyCode,
   suggestTransfers,
   type ViewerStatus,
@@ -18,6 +19,7 @@ import { ShareSummaryButton } from './ShareSummaryButton';
 import { MemberBalances } from './MemberBalances';
 import { PaidVsShareChart } from './PaidVsShareChart';
 import { PaymentsList } from './PaymentsList';
+import { RecordPaymentsCard } from './RecordPaymentsCard';
 import { SuggestedTransfers } from './SuggestedTransfers';
 
 /**
@@ -69,6 +71,9 @@ export function BalancesTab() {
         </Card>
       </section>
       {!settled && <SuggestedTransfers group={group} transfers={transfers} />}
+      {!snapshot && !isRecordingPayments(group) && transfers.length > 0 && (
+        <RecordPaymentsCard group={group} />
+      )}
       {group.payments.length > 0 && <PaymentsList group={group} />}
       <section aria-labelledby='detail-heading' className='grid gap-4'>
         <h2 id='detail-heading' className='text-sm font-semibold'>
