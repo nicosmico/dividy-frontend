@@ -17,8 +17,8 @@ function pendingGroup() {
   });
 }
 
-describe('Caritas según el saldo (decisión 93)', () => {
-  it('en Saldos, triste quien debe o a quien le deben y feliz quien está al día', async () => {
+describe('Caritas según el saldo (decisión 237)', () => {
+  it('en Saldos, triste solo quien debe; feliz a quien le deben o está al día', async () => {
     renderWithProviders(undefined, {
       route: '/groups/g1/balances',
       groups: [pendingGroup()],
@@ -26,10 +26,10 @@ describe('Caritas según el saldo (decisión 93)', () => {
     const section = (
       await screen.findByRole('heading', { name: 'Saldo por miembro' })
     ).closest('section')!;
-    expect(moodsIn(section)).toEqual(['sad', 'sad', 'happy']);
+    expect(moodsIn(section)).toEqual(['happy', 'sad', 'happy']);
   });
 
-  it('las dos caritas de una transferencia pendiente están tristes', async () => {
+  it('en una transferencia pendiente, triste quien paga y feliz quien recibe', async () => {
     renderWithProviders(undefined, {
       route: '/groups/g1/balances',
       groups: [pendingGroup()],
@@ -39,7 +39,7 @@ describe('Caritas según el saldo (decisión 93)', () => {
     ).closest('section')!;
     expect(moodsIn(within(section).getAllByRole('listitem')[0])).toEqual([
       'sad',
-      'sad',
+      'happy',
     ]);
   });
 
@@ -74,7 +74,7 @@ describe('Caritas según el saldo (decisión 93)', () => {
       groups: [group],
     });
     await screen.findByText('3 miembros');
-    expect(moodsIn(members.container)).toEqual(['sad', 'sad', 'happy']);
+    expect(moodsIn(members.container)).toEqual(['happy', 'sad', 'happy']);
     members.unmount();
 
     const expenses = renderWithProviders(undefined, {
@@ -82,11 +82,11 @@ describe('Caritas según el saldo (decisión 93)', () => {
       groups: [group],
     });
     const row = await screen.findByRole('button', { name: /Asado/ });
-    expect(moodsIn(row)).toEqual(['sad']); // Ana, quien pagó, tiene saldo pendiente
+    expect(moodsIn(row)).toEqual(['happy']); // Ana, quien pagó, tiene saldo a favor
     expenses.unmount();
 
     const home = renderWithProviders(undefined, { groups: [group] });
     await screen.findByText('3 miembros');
-    expect(moodsIn(home.container)).toEqual(['sad', 'sad', 'happy']);
+    expect(moodsIn(home.container)).toEqual(['happy', 'sad', 'happy']);
   });
 });

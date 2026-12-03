@@ -107,7 +107,8 @@ test('sin grupos se ve la bienvenida animada, avanza con Siguiente y lleva a cre
   await expect(example).toBeVisible();
   await expect(example).toHaveAttribute('data-step', '0');
   await page.getByRole('button', { name: 'Pausar' }).click();
-  await expect(example.locator('[data-mood="sad"]')).toHaveCount(3);
+  await expect(example.locator('[data-mood="sad"]')).toHaveCount(1);
+  await expect(example.locator('[data-mood="happy"]')).toHaveCount(2);
   // The same horizontal rows as the Saldos chart, one per member.
   await expect(example.locator('[data-slot="paid-share-row"]')).toHaveCount(3);
 

@@ -125,13 +125,14 @@ test('flujo completo: gastos, saldos exactos, marcar pagos y quedar al día', as
   await expect(page.getByText('Lo que gastó en el grupo')).toBeVisible();
   await expect(page.getByText('Su parte $3.334')).toBeVisible();
 
-  // While there is money pending, everyone with a balance is sad (decision 93).
+  // Sad only for whoever owes money; whoever is owed is happy (decision 237).
   const balanceList = page
     .getByRole('heading', { name: 'Saldo por miembro' })
     .locator('xpath=ancestor::section[1]');
   await expect(moods(balanceList)).toHaveCount(3);
-  for (const mood of await moods(balanceList).all()) {
-    await expect(mood).toHaveAttribute('data-mood', 'sad');
+  const expected = ['happy', 'sad', 'sad']; // balances 5166, -1833, -3333
+  for (const [i, mood] of (await moods(balanceList).all()).entries()) {
+    await expect(mood).toHaveAttribute('data-mood', expected[i]);
   }
 
   // Mark every suggested transfer as paid.

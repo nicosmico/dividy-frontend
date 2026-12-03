@@ -67,7 +67,7 @@ describe('Gráfico "Gastó vs. su parte"', () => {
     expect(rows[2]).toHaveTextContent('Debe $13.000');
     expect(
       rows.map((r) => r.querySelector('[data-mood]')?.getAttribute('data-mood'))
-    ).toEqual(['sad', 'sad', 'sad']);
+    ).toEqual(['happy', 'sad', 'sad']);
   });
 
   it('cada tramo tiene nombre accesible con gasto y monto', async () => {
