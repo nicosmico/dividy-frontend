@@ -9,7 +9,6 @@ test('crear grupo, administrar miembros, persistir tras recargar y eliminar el g
   await expect(
     page.getByRole('heading', { name: 'Divide gastos sin enredos' })
   ).toBeVisible();
-  await expect(page.getByText('Pesos, dólares, euros y más.')).toBeVisible();
   await expect(
     page.getByRole('list', { name: 'Por qué Divizy' }).getByRole('listitem')
   ).toHaveText([

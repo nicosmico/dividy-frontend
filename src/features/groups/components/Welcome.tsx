@@ -59,12 +59,6 @@ export function Welcome() {
             </li>
           ))}
         </ul>
-        <p className='text-sm text-muted-foreground'>
-          Pesos, dólares, euros y más.{' '}
-          <HelpLink to='/preguntas#datos' className='inline'>
-            ¿Dónde se guardan mis datos?
-          </HelpLink>
-        </p>
       </div>
       <h2 className='mt-2 text-sm font-semibold'>
         Así se calcula, con un ejemplo:
