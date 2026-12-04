@@ -37,21 +37,21 @@ test.describe('Preguntas frecuentes', () => {
     ).toBeVisible();
   });
 
-  test('desde Saldos, "¿Por qué estas transferencias?" abre esa pregunta', async ({
+  test('desde Saldos, las preguntas y "Volver" regresan a Saldos', async ({
     page,
   }) => {
     await seedGroups(page, sampleGroups());
     await page.goto('/groups/g1/balances');
-    await page
-      .getByRole('link', { name: '¿Por qué estas transferencias?' })
-      .click();
-    await expect(page).toHaveURL(/\/preguntas#transferencias$/);
+    // The help links left Saldos (decision 242): the answers live in the FAQ.
+    await expect(
+      page.getByRole('link', { name: '¿Por qué estas transferencias?' })
+    ).toHaveCount(0);
+    await page.getByRole('link', { name: 'Preguntas frecuentes' }).click();
     const item = page.locator('details#transferencias');
-    await expect(item).toHaveAttribute('open', '');
+    await item.locator('summary').click();
     await expect(
       item.getByText('Busca la menor cantidad posible de transferencias')
     ).toBeVisible();
-    await expect(item).toBeInViewport();
 
     // "Volver" goes back to Saldos, not to the start.
     await page.getByRole('link', { name: 'Volver' }).click();
