@@ -170,6 +170,42 @@
   --radius-sheet: 1.75rem;
   --shadow-soft: var(--elevation);
   --shadow-pop: var(--elevation-pop);
+
+  /* Welcome cover (HeroScene): the faces pop in, then the coin travels. */
+  --animate-hero-pop: hero-pop 0.5s ease-out both;
+  --animate-hero-coin: hero-coin 2.8s ease-in-out 1.2s infinite both;
+
+  @keyframes hero-pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Scale, not opacity: a half-transparent coin fails text contrast (axe). */
+  @keyframes hero-coin {
+    0%,
+    15% {
+      left: 37%;
+      transform: scale(0);
+    }
+    25%,
+    75% {
+      transform: scale(1);
+    }
+    85%,
+    100% {
+      left: 63%;
+      transform: scale(0);
+    }
+  }
 }
 
 /* Toasts sit at the bottom, centered. On mobile, when the fixed "Agregar gasto"

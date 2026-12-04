@@ -177,6 +177,48 @@ describe('ExplanationPlayer', () => {
     expect(section).toHaveAttribute('data-step', '1');
   });
 
+  describe('startWhenVisible', () => {
+    let notify: (intersecting: boolean) => void;
+    beforeEach(() => {
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(cb: IntersectionObserverCallback) {
+            notify = (isIntersecting) =>
+              cb(
+                [{ isIntersecting } as IntersectionObserverEntry],
+                this as unknown as IntersectionObserver
+              );
+          }
+          observe() {}
+          disconnect() {}
+        }
+      );
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('no avanza hasta que entra en pantalla y luego sí', () => {
+      vi.useFakeTimers();
+      render(
+        <ExplanationPlayer
+          group={buildExampleGroup()}
+          settleAtEnd
+          startWhenVisible
+          label='Ejemplo animado'
+        />
+      );
+      const section = screen.getByRole('region', { name: 'Ejemplo animado' });
+      act(() => void vi.advanceTimersByTime(20000));
+      expect(section).toHaveAttribute('data-step', '0');
+      act(() => notify(false));
+      act(() => void vi.advanceTimersByTime(20000));
+      expect(section).toHaveAttribute('data-step', '0');
+      act(() => notify(true));
+      act(() => void vi.advanceTimersByTime(4000));
+      expect(section).toHaveAttribute('data-step', '1');
+    });
+  });
+
   it('no avanza mientras la pestaña está oculta', () => {
     vi.useFakeTimers();
     const { section } = renderExample();
@@ -205,11 +247,11 @@ describe('ExplanationPlayer', () => {
     expect(section).toHaveAttribute('data-step', '1');
   });
 
-  it('las caritas están tristes en los pasos 1 a 3 y felices en el 4', async () => {
+  it('las caritas siguen el signo del saldo: triste solo quien debe, y todas felices en el 4', async () => {
     const user = userEvent.setup();
     const { section } = renderExample();
     for (let i = 0; i < FRAMES - 1; i++) {
-      expect(moods(section)).toEqual(['sad', 'sad', 'sad']);
+      expect(moods(section)).toEqual(['happy', 'happy', 'sad']);
       await next(user);
     }
     expect(moods(section)).toEqual(['happy', 'happy', 'happy']);

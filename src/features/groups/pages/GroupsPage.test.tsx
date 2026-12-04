@@ -23,12 +23,10 @@ describe('Mis grupos', () => {
       'Sin cuentas ni registro',
       'Tus grupos se quedan en tu teléfono',
     ]);
+    expect(screen.queryByText(/Pesos, dólares/)).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Pesos, dólares, euros y más\./)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: '¿Dónde se guardan mis datos?' })
-    ).toHaveAttribute('href', '/preguntas#datos');
+      screen.queryByRole('link', { name: '¿Dónde se guardan mis datos?' })
+    ).not.toBeInTheDocument();
     await user.click(
       screen.getByRole('link', { name: 'Crear mi primer grupo' })
     );
