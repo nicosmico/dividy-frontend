@@ -36,48 +36,32 @@ afterEach(() => {
 });
 
 describe('Pestaña Saldos', () => {
-  it('junto a "Para quedar al día" enlaza a por qué esas transferencias', async () => {
+  it('Saldos no muestra enlaces de ayuda: quedan en Preguntas frecuentes', async () => {
     renderWithProviders(undefined, {
       route: ROUTE,
       groups: [groupWithDebts()],
     });
-    expect(
-      await screen.findByRole('link', {
-        name: '¿Por qué estas transferencias?',
-      })
-    ).toHaveAttribute('href', '/preguntas#transferencias');
-  });
-
-  it('sin transferencias que mostrar no ofrece ese enlace', async () => {
-    const settled = makeGroup({
-      members: ['Ana', 'Beto'],
-      expenses: [
-        {
-          id: 'e1',
-          description: 'Cena',
-          amount: 1000,
-          payer: 'Ana',
-          among: ['Ana', 'Beto'],
-        },
-      ],
-      payments: [{ id: 'p1', from: 'Beto', to: 'Ana', amount: 500 }],
-    });
-    renderWithProviders(undefined, { route: ROUTE, groups: [settled] });
-    await screen.findByRole('heading', { name: /al día/i });
-    expect(screen.queryByText('Para quedar al día')).not.toBeInTheDocument();
+    await screen.findByText('Para quedar al día');
     expect(
       screen.queryByRole('link', { name: '¿Por qué estas transferencias?' })
     ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: '¿Quién puede ver este link?' })
+    ).not.toBeInTheDocument();
   });
 
-  it('"Compartir resumen" enlaza a quién puede ver el link', async () => {
+  it('el detalle por persona va antes que el gráfico', async () => {
     renderWithProviders(undefined, {
       route: ROUTE,
       groups: [groupWithDebts()],
     });
+    const detail = await screen.findByRole('heading', { name: 'Detalle' });
+    const chart = await screen.findByRole('heading', {
+      name: 'Gastó vs. su parte',
+    });
     expect(
-      await screen.findByRole('link', { name: '¿Quién puede ver este link?' })
-    ).toHaveAttribute('href', '/preguntas#compartir');
+      detail.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   });
 
   it('sin gastos muestra el estado vacío con enlace a Gastos', async () => {
@@ -98,7 +82,7 @@ describe('Pestaña Saldos', () => {
         .getAllByRole('heading')
         .map((h) => h.textContent?.replace(/\s+/g, ' ').trim());
 
-    it('con deuda: estado y Compartir arriba, luego transferencias, pagos y el detalle', async () => {
+    it('con deuda: estado y Compartir arriba, luego transferencias, pagos, el detalle por persona y el gráfico al final', async () => {
       const group = groupWithDebts();
       group.payments.push({
         id: 'p1',
@@ -119,9 +103,9 @@ describe('Pestaña Saldos', () => {
         'Para quedar al día',
         'Pagos registrados',
         'Detalle',
-        'Gastó vs. su parte',
+        'Saldo por miembro',
       ]);
-      expect(order.at(-1)).toBe('Saldo por miembro');
+      expect(order.at(-1)).toBe('Gastó vs. su parte');
       expect(
         screen.getByRole('heading', { name: 'Gastó vs. su parte' }).tagName
       ).toBe('H3');

@@ -71,21 +71,23 @@ export function BalancesTab() {
         </Card>
       </section>
       {!settled && <SuggestedTransfers group={group} transfers={transfers} />}
-      {!snapshot && !isRecordingPayments(group) && transfers.length > 0 && (
-        <RecordPaymentsCard group={group} />
-      )}
       {group.payments.length > 0 && <PaymentsList group={group} />}
+      {/* Decision 242: what each one owes first; the invitation to record
+          payments and the chart that explains the numbers, at the end. */}
       <section aria-labelledby='detail-heading' className='grid gap-4'>
         <h2 id='detail-heading' className='text-sm font-semibold'>
           Detalle
         </h2>
+        <MemberBalances group={group} />
+        {!snapshot && !isRecordingPayments(group) && transfers.length > 0 && (
+          <RecordPaymentsCard group={group} />
+        )}
         {group.expenses.length > 0 && (
           <PaidVsShareChart
             group={group}
             onExplain={() => setExplaining(true)}
           />
         )}
-        <MemberBalances group={group} />
       </section>
       <PageDialog
         open={explaining}
