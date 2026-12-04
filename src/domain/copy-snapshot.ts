@@ -127,6 +127,7 @@ export function copySnapshotAsGroup(
       id: groupId,
       name: name.value,
       currency: source.currency,
+      recordPayments: source.recordPayments,
       members: source.members.map((m) => ({
         id: to(m.id),
         name: m.name,

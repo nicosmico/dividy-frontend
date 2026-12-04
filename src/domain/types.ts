@@ -87,6 +87,12 @@ export interface Group {
   id: GroupId;
   name: string;
   currency: CurrencyCode;
+  /**
+   * Whether the group records Payments ("Registrar pagos", ADR 0014). Off by
+   * default. A group that already has payments behaves as if it were on: use
+   * `isRecordingPayments`, never this field alone.
+   */
+  recordPayments: boolean;
   /** Order matters: it decides who receives the remainder and display order. */
   members: Member[];
   expenses: Expense[];
@@ -109,6 +115,7 @@ export type DomainErrorCode =
   | 'invalid_amount'
   | 'invalid_currency'
   | 'currency_locked'
+  | 'record_payments_locked'
   | 'invalid_date'
   | 'payer_not_found'
   | 'participant_not_found'

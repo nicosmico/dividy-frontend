@@ -138,8 +138,10 @@ export const QUESTIONS: readonly Question[] = [
           es quien más debe el que reparte.
         </p>
         <p>
-          Son una sugerencia: pueden pagarse como prefieran, y Divizy recalcula
-          con lo que registres.
+          Son una sugerencia: pueden pagarse como prefieran. Si el grupo va a ir
+          pagando de a poco, activa «Registrar pagos» (al editar el grupo o en
+          la tarjeta de Saldos) y Divizy recalcula con las transferencias que
+          marques como pagadas.
         </p>
       </>
     ),

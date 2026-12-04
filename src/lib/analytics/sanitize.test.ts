@@ -240,6 +240,8 @@ describe('sanitizeEvent', () => {
     'group_created',
     'expense_added',
     'payment_recorded',
+    'payments_enabled',
+    'payments_card_dismissed',
     'share_link_created',
     'shared_link_opened',
     'snapshot_copied',

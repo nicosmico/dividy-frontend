@@ -118,6 +118,8 @@ export function snapshotToGroup(snapshot: Snapshot): Group {
     id: snapshot.sourceGroupId,
     name: snapshot.name,
     currency: snapshot.currency,
+    // The flag does not travel in a capture: it records payments only if it has any (ADR 0014).
+    recordPayments: snapshot.payments.length > 0,
     members: snapshot.members,
     expenses: snapshot.expenses,
     payments: snapshot.payments,

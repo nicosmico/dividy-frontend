@@ -7,6 +7,7 @@ import {
   formatAmount,
   getPendingAmount,
   getTotalSpent,
+  isRecordingPayments,
   type Group,
 } from '@/domain';
 import { EntityIcon } from '@/features/icons';
@@ -20,6 +21,8 @@ export function GroupCard({ group }: { group: Group }) {
   const hidden = group.members.length - shown.length;
   const count = group.members.length;
   const pending = getPendingAmount(group);
+  // Without "Registrar pagos" (ADR 0014) there is no status: the total above is enough.
+  const recording = isRecordingPayments(group);
   const moods = useMemberMoods(group);
 
   return (
@@ -65,7 +68,10 @@ export function GroupCard({ group }: { group: Group }) {
           </p>
         </div>
         <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5'>
-          {pending === 0 ? (
+          {!recording ? (
+            // No status: without payments the group never gets "Al día".
+            <span />
+          ) : pending === 0 ? (
             <Badge variant='accent'>Al día</Badge>
           ) : (
             <Badge variant='negative'>

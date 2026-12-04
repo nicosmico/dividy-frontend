@@ -149,8 +149,9 @@ test('grupo en dólares: centavos, división por montos que cuadra, saldos exact
   // --- Mis grupos: the card says the currency, discreetly.
   await page.goto('/');
   const card = page.getByRole('link', { name: /Viaje a Miami/ });
+  // Payments are off here: the total (with the code) and no status.
   await expect(card).toContainText('US$30,01');
-  await expect(card.getByText('USD', { exact: true })).toBeVisible();
+  await expect(card).toContainText('USD');
   await page.goBack();
   await expect(page).toHaveURL(/\/groups\/[^/]+\/balances$/);
 

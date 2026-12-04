@@ -152,7 +152,7 @@ describe('tarjeta de Mis grupos', () => {
     renderWithProviders(undefined, {
       groups: [
         {
-          ...usdGroup({ name: 'Miami' }),
+          ...usdGroup({ name: 'Miami', recordPayments: true }),
           expenses: makeGroup({
             members: ['Ana', 'Beto', 'Caro'],
             expenses: [
@@ -168,6 +168,28 @@ describe('tarjeta de Mis grupos', () => {
     expect(flat(card.textContent)).toContain('US$12,50');
     expect(within(card).getByText('USD')).toBeInTheDocument();
     expect(flat(card.textContent)).toContain('Pendiente: US$8,33 por saldar');
+  });
+
+  it('sin registrar pagos la tarjeta dice el total con el código de la moneda', async () => {
+    renderWithProviders(undefined, {
+      groups: [
+        {
+          ...usdGroup({ name: 'Miami' }),
+          expenses: makeGroup({
+            members: ['Ana', 'Beto', 'Caro'],
+            expenses: [
+              { amount: 1250, payer: 'Ana', among: ['Ana', 'Beto', 'Caro'] },
+            ],
+          }).expenses,
+        },
+      ],
+    });
+    const card = (
+      await screen.findByRole('heading', { name: 'Miami' })
+    ).closest('a')!;
+    expect(flat(card.textContent)).toContain('US$12,50USD');
+    expect(card.textContent).not.toContain('Total');
+    expect(card.textContent).not.toContain('Pendiente');
   });
 
   it('con CLP la tarjeta no cambia: sin código', async () => {

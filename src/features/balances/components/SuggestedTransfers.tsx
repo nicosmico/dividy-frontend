@@ -19,6 +19,7 @@ import { ViewerName } from '@/components/viewer-name';
 import {
   addPayment,
   formatAmount,
+  isRecordingPayments,
   viewerFirst,
   type Group,
   type SuggestedTransfer,
@@ -35,8 +36,9 @@ import { track } from '@/lib/analytics';
 import { todayLocal } from '@/lib/dates';
 
 /**
- * What to do to settle up, with "Marcar como pagado" on each transfer (not in
- * the read-only view of a snapshot, where it is only the list).
+ * What to do to settle up, with "Marcar como pagado" on each transfer (only when
+ * the group records payments, ADR 0014, and never in the read-only view of a
+ * snapshot, where it is only the list).
  */
 export function SuggestedTransfers({
   group,
@@ -46,6 +48,7 @@ export function SuggestedTransfers({
   transfers: SuggestedTransfer[];
 }) {
   const readOnly = useReadOnly();
+  const canMarkPaid = !readOnly && isRecordingPayments(group);
   const [paying, setPaying] = useState<SuggestedTransfer | null>(null);
   const moods = useMemberMoods(group);
   const { viewerId } = useViewer();
@@ -93,7 +96,7 @@ export function SuggestedTransfers({
                   />{' '}
                   → <ViewerName name={to.name} isViewer={to.id === viewerId} />
                 </p>
-                {!readOnly && (
+                {canMarkPaid && (
                   <Button
                     variant='accent'
                     aria-label={`Marcar como pagado: ${from.name} le transfiere ${formatAmount(t.amount, group.currency)} a ${to.name}`}
@@ -107,7 +110,7 @@ export function SuggestedTransfers({
           );
         })}
       </ul>
-      {!readOnly && (
+      {canMarkPaid && (
         <ConfirmPayment
           key={paying ? `${paying.fromId}-${paying.toId}` : 'none'}
           group={group}

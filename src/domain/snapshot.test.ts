@@ -119,6 +119,26 @@ describe('createSnapshot', () => {
   });
 });
 
+describe('snapshotToGroup y registrar pagos (ADR 0014)', () => {
+  it('la bandera no viaja en la captura', () => {
+    const snapshot = createSnapshot(
+      makeGroup({ members: ['A', 'B'], recordPayments: true }),
+      TAKEN
+    );
+    expect(snapshot).not.toHaveProperty('recordPayments');
+  });
+
+  it.each([
+    ['sin pagos', [], false],
+    ['con pagos', [{ from: 'A', to: 'B', amount: 100 }], true],
+  ])('una captura %s registra pagos: %s', (_name, payments, expected) => {
+    const group = makeGroup({ members: ['A', 'B'], payments });
+    expect(snapshotToGroup(createSnapshot(group, TAKEN)).recordPayments).toBe(
+      expected
+    );
+  });
+});
+
 describe('snapshotToGroup', () => {
   it('es un grupo válido con el id del grupo de origen', () => {
     const snapshot = createSnapshot(sample(), TAKEN);

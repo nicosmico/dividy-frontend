@@ -26,6 +26,7 @@ UI (React, shadcn/ui)  ──usa──▶  hooks de datos (TanStack Query)  ─�
 ### `src/data`: persistencia
 
 - `GroupRepository`: interfaz **asíncrona** (`list`, `get`, `save`, `delete`). Solo guarda y recupera grupos completos; no tiene reglas de negocio.
+- `Group.recordPayments` (ADR 0014) se lee con `default(false)`: tampoco cambió la versión (sigue en v4); un grupo con pagos cuenta como encendido (`isRecordingPayments`) y la bandera no viaja en las capturas.
 - La moneda por grupo no cambió la versión del documento (sigue en v4): `currency` ya se guardaba y el esquema solo aceptó más valores (ADR 0009).
 - `LocalStorageGroupRepository`: documento `{ version, groups, snapshots }` en una sola clave (compartida con las capturas, ver más abajo), con migraciones por versión y migración desde el formato antiguo.
   - **Documento v3** (historia): cada miembro tiene `avatar: { color: 0-7, seed }`. La migración `v2 → v3` (`migrations[2]`) pone `seed = id` (nadie cambia de cara) y asigna los colores en el orden de los miembros de cada grupo, sin repetir hasta 8 y volviendo a empezar desde el 9.º; no toca nada más, así que no se pierden datos. Un documento v3 se lee tal cual; uno con versión mayor se rechaza.
