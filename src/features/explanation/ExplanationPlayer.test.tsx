@@ -247,11 +247,11 @@ describe('ExplanationPlayer', () => {
     expect(section).toHaveAttribute('data-step', '1');
   });
 
-  it('las caritas están tristes en los pasos 1 a 3 y felices en el 4', async () => {
+  it('las caritas siguen el signo del saldo: triste solo quien debe, y todas felices en el 4', async () => {
     const user = userEvent.setup();
     const { section } = renderExample();
     for (let i = 0; i < FRAMES - 1; i++) {
-      expect(moods(section)).toEqual(['sad', 'sad', 'sad']);
+      expect(moods(section)).toEqual(['happy', 'happy', 'sad']);
       await next(user);
     }
     expect(moods(section)).toEqual(['happy', 'happy', 'happy']);
