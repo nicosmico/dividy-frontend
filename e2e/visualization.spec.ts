@@ -99,11 +99,18 @@ async function clickNext(scope: Page | Locator, times: number) {
   }
 }
 
+/** The welcome example only starts once it is on screen: bring it in. */
+async function showWelcomeExample(page: Page) {
+  await page.getByRole('button', { name: 'Ver cómo funciona' }).click();
+  await expect(page.getByRole('button', { name: 'Pausar' })).toBeVisible();
+}
+
 test('sin grupos se ve la bienvenida animada, avanza con Siguiente y lleva a crear grupo', async ({
   page,
 }) => {
   await page.goto('/');
   const example = page.getByRole('region', { name: /Ejemplo animado/ });
+  await showWelcomeExample(page);
   await expect(example).toBeVisible();
   await expect(example).toHaveAttribute('data-step', '0');
   await page.getByRole('button', { name: 'Pausar' }).click();
@@ -156,6 +163,7 @@ test('la bienvenida no desborda ni cambia de alto entre pasos a 360 px', async (
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
   const example = page.getByRole('region', { name: /Ejemplo animado/ });
+  await showWelcomeExample(page);
   await page.getByRole('button', { name: 'Pausar' }).click();
   await page.waitForTimeout(300);
   const heights = new Set<number>();
@@ -269,6 +277,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
     test('bienvenida en sus cuatro pasos', async ({ page }) => {
       await page.goto('/');
+      await showWelcomeExample(page);
       await page.getByRole('button', { name: 'Pausar' }).click();
       // 6 positions: step 1, the 3 sub-steps of step 2, steps 3 and 4.
       for (let i = 0; i < 6; i++) {

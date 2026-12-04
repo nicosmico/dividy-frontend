@@ -177,6 +177,48 @@ describe('ExplanationPlayer', () => {
     expect(section).toHaveAttribute('data-step', '1');
   });
 
+  describe('startWhenVisible', () => {
+    let notify: (intersecting: boolean) => void;
+    beforeEach(() => {
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(cb: IntersectionObserverCallback) {
+            notify = (isIntersecting) =>
+              cb(
+                [{ isIntersecting } as IntersectionObserverEntry],
+                this as unknown as IntersectionObserver
+              );
+          }
+          observe() {}
+          disconnect() {}
+        }
+      );
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('no avanza hasta que entra en pantalla y luego sí', () => {
+      vi.useFakeTimers();
+      render(
+        <ExplanationPlayer
+          group={buildExampleGroup()}
+          settleAtEnd
+          startWhenVisible
+          label='Ejemplo animado'
+        />
+      );
+      const section = screen.getByRole('region', { name: 'Ejemplo animado' });
+      act(() => void vi.advanceTimersByTime(20000));
+      expect(section).toHaveAttribute('data-step', '0');
+      act(() => notify(false));
+      act(() => void vi.advanceTimersByTime(20000));
+      expect(section).toHaveAttribute('data-step', '0');
+      act(() => notify(true));
+      act(() => void vi.advanceTimersByTime(4000));
+      expect(section).toHaveAttribute('data-step', '1');
+    });
+  });
+
   it('no avanza mientras la pestaña está oculta', () => {
     vi.useFakeTimers();
     const { section } = renderExample();
