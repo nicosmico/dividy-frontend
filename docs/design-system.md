@@ -154,7 +154,7 @@ Cada grupo y cada gasto muestra un ícono que se **deduce del texto** (nombre de
 
 ### Caritas
 
-El humor del avatar sale del saldo (decisión 237, que revisa la 93): **triste** si el saldo es negativo (debe), **feliz** si es positivo (le deben) o cero (al día). Usa `useMemberMoods(group)` (`@/features/members`) y pasa `mood={moods.get(member.id)}` a `MemberAvatar`; no decidas el humor a mano. El avatar lleva `data-mood` para los tests.
+El humor del avatar sale del saldo (decisión 240, que revisa la 93): **triste** si el saldo es negativo (debe), **feliz** si es positivo (le deben) o cero (al día). Usa `useMemberMoods(group)` (`@/features/members`) y pasa `mood={moods.get(member.id)}` a `MemberAvatar`; no decidas el humor a mano. El avatar lleva `data-mood` para los tests.
 
 ### Colores de avatar
 

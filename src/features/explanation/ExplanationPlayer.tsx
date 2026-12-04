@@ -15,6 +15,7 @@ import {
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type RefObject,
 } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -56,6 +57,12 @@ interface ExplanationPlayerProps {
    * a footer that holds only the controls.
    */
   layout?: PlayerLayout;
+  /**
+   * Waits to be on screen (at least 30 % of it) before the bars grow and the
+   * autoplay starts. For a player that sits below the fold (the welcome
+   * example); it stays started once seen. Without it, it starts on mount.
+   */
+  startWhenVisible?: boolean;
   className?: string;
 }
 
@@ -79,6 +86,28 @@ function usePageVisible(): boolean {
 }
 
 /**
+ * `true` from the moment `ref` is first at least 30 % on screen (always, if
+ * `wait` is off or the browser has no `IntersectionObserver`).
+ */
+function useStarted(ref: RefObject<HTMLElement | null>, wait: boolean) {
+  const canObserve = typeof IntersectionObserver !== 'undefined';
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!wait || !canObserve || seen || !el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setSeen(true);
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, wait, canObserve, seen]);
+  return !wait || !canObserve || seen;
+}
+
+/**
  * The four-step animation of how Divizy computes who owes whom (decision 90),
  * drawn from the real domain: `buildExplanation` for the bars and
  * `computeMemberMoods` for the faces. The rows are the same `PaidShareRow` the
@@ -92,6 +121,7 @@ export function ExplanationPlayer({
   label,
   settleAtEnd = false,
   layout = 'card',
+  startWhenVisible = false,
   className,
 }: ExplanationPlayerProps) {
   const before = useMemo(() => buildExplanation(group), [group]);
@@ -119,13 +149,16 @@ export function ExplanationPlayer({
   const { step, sub } = frames[frame];
   const [grown, setGrown] = useState(false);
   const [wantsPlay, setWantsPlay] = useState(true);
-  const playing = wantsPlay && !reducedMotion;
+  const rootRef = useRef<HTMLElement>(null);
+  const started = useStarted(rootRef, startWhenVisible);
+  const playing = wantsPlay && !reducedMotion && started;
 
   // The "Gastó" bars start empty and grow once the first frame is on screen.
   useEffect(() => {
+    if (!started) return;
     const id = window.setTimeout(() => setGrown(true), 60);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [started]);
 
   // One timer per frame: moving by hand restarts the count. It does not run
   // while the tab is hidden.
@@ -362,6 +395,7 @@ export function ExplanationPlayer({
 
   return (
     <section
+      ref={rootRef}
       aria-label={label}
       className={cn(
         page ? 'flex min-h-0 flex-1 flex-col' : 'grid gap-3',

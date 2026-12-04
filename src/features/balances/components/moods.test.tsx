@@ -17,7 +17,7 @@ function pendingGroup() {
   });
 }
 
-describe('Caritas según el saldo (decisión 237)', () => {
+describe('Caritas según el saldo (decisión 240)', () => {
   it('en Saldos, triste solo quien debe; feliz a quien le deben o está al día', async () => {
     renderWithProviders(undefined, {
       route: '/groups/g1/balances',
