@@ -12,7 +12,7 @@ jobs:
   check:
     name: Lint, types, tests and build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,37 @@ jobs:
       - run: npm run format
       - run: npm run typecheck
       - run: npm run test:coverage
+      # The build prerenders / and /preguntas in Chromium (scripts/prerender.mjs,
+      # ADR 0015), and the deploy jobs publish exactly this dist. Same browser
+      # cache as the e2e job (only Chromium here).
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/@playwright/test'].version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium and system libraries
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install system libraries (Chromium is cached)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - run: npm run build
+      - name: Check that the prerendered pages are in dist
+        run: |
+          for file in app.html index.html preguntas.html robots.txt sitemap.xml og-image.png; do
+            test -s "dist/$file" || { echo "::error::Falta dist/$file"; exit 1; }
+          done
+          for file in index.html preguntas.html; do
+            grep -q 'application/ld+json' "dist/$file" || { echo "::error::dist/$file sin JSON-LD"; exit 1; }
+          done
+          # The shell must stay clean: it answers every route of the app.
+          if grep -q 'application/ld+json\|rel="canonical"' dist/app.html; then
+            echo "::error::dist/app.html no es un shell limpio"; exit 1
+          fi
       - run: npm run size
       # The deploy jobs publish exactly this build.
       - uses: actions/upload-artifact@v4

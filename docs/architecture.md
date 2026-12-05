@@ -117,10 +117,14 @@ Los saldos y transferencias **no se persisten**: siempre se derivan de gastos y 
 
 `vite-plugin-pwa` (modo `generateSW`, `registerType: 'prompt'`) genera `manifest.webmanifest` y el service worker (Workbox) en el build. El manifest está en español (`lang: es-CL`, `display: standalone`, `theme_color #F4F7F2`, `background_color #F4F7F2`). Los íconos (192, 512, maskable 512 y `apple-touch-icon` 180) están commiteados en `public/` y se regeneran desde `public/favicon.svg` con `node scripts/generate-icons.mjs` (usa Playwright para sacar la captura del SVG).
 
-- **App shell sin conexión:** se precachean todos los assets del build (JS de cada ruta, CSS, íconos) y toda navegación cae en `index.html`, así que cualquier URL (`/groups/abc/expenses`) abre sin red. Los datos viven en `localStorage`, por eso lectura y escritura siguen funcionando.
+- **App shell sin conexión:** se precachean todos los assets del build (JS de cada ruta, CSS, íconos) y toda navegación cae en el shell (`app.html`, ver «SEO y páginas prerenderizadas»), así que cualquier URL (`/groups/abc/expenses`) abre sin red. Los datos viven en `localStorage`, por eso lectura y escritura siguen funcionando.
 - **Actualizaciones:** `src/app/pwa.ts` registra el service worker; cuando hay una versión nueva muestra un toast "Hay una nueva versión de Divizy" con el botón **Recargar**. No se recarga solo para no perder un formulario a medio llenar. En desarrollo (`npm run dev`) no hay service worker.
 - **Versión:** `scripts/app-version.mjs` calcula `AAAA.MM.DD.N` en el build (decisión 232); se lee desde `src/lib/app-version.ts` y se muestra en las Preguntas frecuentes y en las pantallas de error.
 - iOS: `apple-touch-icon` y los meta `apple-mobile-web-app-*` están en `index.html`.
+
+## SEO y páginas prerenderizadas
+
+Solo `/` y `/preguntas` son públicas (ADR 0015). El build deja tres HTML en `dist/`: `app.html` (el **shell limpio**: `#root` vacío, `noindex`; es el `navigateFallback` de Workbox y el destino de todas las rutas de la app), `index.html` y `preguntas.html` (el shell más la app dibujada por Chromium y el head con título, descripción, canonical, Open Graph y JSON-LD). `npm run build` = `typecheck` → `vite build` (el plugin `scripts/seo-plugin.mjs` renombra el HTML a `app.html` y emite `robots.txt` y `sitemap.xml`) → `scripts/prerender.mjs`. Qué archivo recibe cada ruta lo dice `firebase.json` y lo repite `scripts/hosting-routes.mjs` (usado por `vite preview` y los E2E; un test los compara). La dirección de producción (`SITE_URL`), las páginas públicas y el texto de sus metadatos están en `src/lib/seo/site.mjs`; `usePageMeta` los aplica al navegar. Rutas privadas (`/groups/**`, `/shared/**`): `X-Robots-Tag: noindex`, `Disallow` y shell con `noindex`. `SKIP_PRERENDER=1` omite el prerender.
 
 ## Si algún día hubiera backend
 

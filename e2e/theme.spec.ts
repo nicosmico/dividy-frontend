@@ -6,7 +6,10 @@ const LIGHT_BACKGROUND = 'rgb(244, 247, 242)';
 /**
  * Records what the page looks like at two moments of every load: when <body>
  * is created (only the inline script in index.html has run) and when React
- * puts its first element in #root. Neither may show the wrong theme.
+ * puts its first element in #root. Neither may show the wrong theme. (The
+ * prerendered pages already have elements in #root while parsing, before
+ * their stylesheet applies and before anything can be painted: the second
+ * moment waits for the stylesheet, so it is still React's mount.)
  */
 async function recordFirstPaint(page: Page) {
   await page.addInitScript(() => {
@@ -21,7 +24,12 @@ async function recordFirstPaint(page: Page) {
         record.atBody = document.documentElement.className;
       }
       const mount = document.getElementById('root');
-      if (mount?.firstElementChild) {
+      const styled = [...document.styleSheets].some(
+        (sheet) =>
+          sheet.ownerNode instanceof HTMLLinkElement &&
+          sheet.cssRules.length > 0
+      );
+      if (mount?.firstElementChild && styled) {
         record.atMount = {
           dark: document.documentElement.classList.contains('dark'),
           background: getComputedStyle(document.body).backgroundColor,

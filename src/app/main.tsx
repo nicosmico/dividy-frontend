@@ -10,6 +10,7 @@ import {
   trackFirstOpenAsApp,
 } from '@/features/install';
 import { initAnalytics } from '@/lib/analytics';
+import { holdPrerenderedPage } from './prerendered';
 import { registerServiceWorker } from './pwa';
 import { listenForStaleChunks } from './stale-chunks';
 
@@ -18,7 +19,9 @@ listenForStaleChunks();
 captureInstallPrompt();
 recordVisit();
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+holdPrerenderedPage(root);
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>
