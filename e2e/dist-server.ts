@@ -1,8 +1,11 @@
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { fileForPath } from '../scripts/hosting-routes.mjs';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -35,7 +38,9 @@ export async function serveDist(): Promise<DistServer> {
   const server: Server = createServer((req, res) => {
     void (async () => {
       const path = decodeURIComponent((req.url ?? '/').split(/[?#]/)[0]);
-      let file = normalize(join(DIST, path));
+      // Paths without a dot get a page, like the real hosting (firebase.json).
+      const page = fileForPath(path, (name) => existsSync(join(DIST, name)));
+      let file = normalize(join(DIST, page ?? path));
       if (!file.startsWith(DIST)) {
         res.writeHead(403).end();
         return;
@@ -45,8 +50,8 @@ export async function serveDist(): Promise<DistServer> {
         try {
           body = await readFile(file);
         } catch {
-          // Unknown paths get the app shell, like the real hosting does.
-          file = join(DIST, 'index.html');
+          // A missing file gets the app shell, like the real hosting does.
+          file = join(DIST, 'app.html');
           body = await readFile(file);
         }
         const isWorker = file === join(DIST, 'sw.js');

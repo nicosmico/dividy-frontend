@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 import { getAppVersion } from './scripts/app-version.mjs';
+import { SHELL_FILE } from './scripts/hosting-routes.mjs';
+import { seoPlugin } from './scripts/seo-plugin.mjs';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,6 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    seoPlugin(),
     VitePWA({
       // 'prompt': a new version never reloads the page by itself (it could
       // discard a half-filled expense); the app shows a toast with a button.
@@ -47,8 +50,11 @@ export default defineConfig({
         // App shell: every built asset (all route chunks, CSS, icons), so the
         // app opens and works offline. Data lives in localStorage anyway.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-        // Any navigation (deep links such as /groups/abc/expenses) gets the shell.
-        navigateFallback: 'index.html',
+        // Any navigation (deep links such as /groups/abc/expenses) gets the
+        // CLEAN shell (app.html), never a prerendered page (ADR 0015).
+        navigateFallback: SHELL_FILE,
+        // The share image is for crawlers, not for the app.
+        globIgnores: ['og-image.png'],
         cleanupOutdatedCaches: true,
       },
     }),

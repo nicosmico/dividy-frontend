@@ -25,18 +25,18 @@ npm install
 npm run dev        # servidor de desarrollo en http://localhost:5173
 ```
 
-| Script                          | Qué hace                                   |
-| ------------------------------- | ------------------------------------------ |
-| `npm run dev`                   | Servidor de desarrollo                     |
-| `npm run build`                 | Typecheck + build de producción en `dist/` |
-| `npm run preview`               | Sirve el build (con service worker)        |
-| `npm run typecheck`             | Solo TypeScript                            |
-| `npm test`                      | Tests unitarios y de componentes (Vitest)  |
-| `npm run test:watch`            | Vitest en modo watch                       |
-| `npm run test:coverage`         | Tests con reporte de cobertura             |
-| `npm run test:e2e`              | Tests end-to-end (Playwright)              |
-| `npm run lint`                  | ESLint                                     |
-| `npm run format` / `format:fix` | Prettier                                   |
+| Script                          | Qué hace                                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run dev`                   | Servidor de desarrollo                                                                           |
+| `npm run build`                 | Typecheck + build de producción en `dist/` + prerender de `/` y `/preguntas` (necesita Chromium) |
+| `npm run preview`               | Sirve el build (con service worker)                                                              |
+| `npm run typecheck`             | Solo TypeScript                                                                                  |
+| `npm test`                      | Tests unitarios y de componentes (Vitest)                                                        |
+| `npm run test:watch`            | Vitest en modo watch                                                                             |
+| `npm run test:coverage`         | Tests con reporte de cobertura                                                                   |
+| `npm run test:e2e`              | Tests end-to-end (Playwright)                                                                    |
+| `npm run lint`                  | ESLint                                                                                           |
+| `npm run format` / `format:fix` | Prettier                                                                                         |
 
 Los E2E incluyen una auditoría de accesibilidad con axe y una prueba del modo sin conexión. Los íconos de la PWA se regeneran con `node scripts/generate-icons.mjs` (necesita Playwright y su Chromium).
 
@@ -60,5 +60,7 @@ La publica el workflow de CI (`.github/workflows/ci.yml`) con el build que pasó
 
 - **Cada PR** tiene una preview en un canal de Firebase que dura 7 días; el link queda como comentario en el PR.
 - **`main`** se publica en <https://divizy.web.app> solo cuando pasan todas las pruebas (unitarias, E2E y visuales).
+
+**Buscadores y vistas previas** (ADR 0015): el build prerenderiza `/` y `/preguntas`, y genera `robots.txt` y `sitemap.xml` desde `SITE_URL` (`src/lib/seo/site.mjs`). Tras el primer deploy: en [Google Search Console](https://search.google.com/search-console) (la meta de verificación ya está en `index.html`) toca «Verificar» y en «Sitemaps» envía `sitemap.xml`; con la [prueba de resultados enriquecidos](https://search.google.com/test/rich-results) revisa los datos estructurados de ambas páginas. Si algún día hay dominio propio, cambia `SITE_URL` y verifica el dominio nuevo. El build necesita Chromium (`PW_CHROMIUM_PATH` o el de Playwright; `SKIP_PRERENDER=1` lo omite). La imagen para compartir se regenera con `node scripts/generate-og-image.mjs`.
 
 La llave es el secreto `FIREBASE_SERVICE_ACCOUNT_DIVIZY` del repo: una cuenta de servicio del proyecto `divizy` que solo puede publicar, creada con `firebase init hosting:github`. La configuración del hosting (rutas de la app, caché y cabeceras) está en `firebase.json`.

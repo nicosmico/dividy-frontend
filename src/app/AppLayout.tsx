@@ -7,6 +7,7 @@ import { PageFallback } from '@/components/page-fallback';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { InstallHeaderButton } from '@/features/install';
+import { usePageMeta } from '@/hooks/use-page-meta';
 import { MAIN_ID } from '@/lib/focus';
 
 export function AppHeader() {
@@ -37,6 +38,7 @@ export function AppHeader() {
 
 /** Header plus a centered `max-w-lg` column, mobile first. */
 export function AppLayout() {
+  usePageMeta();
   return (
     <>
       <a

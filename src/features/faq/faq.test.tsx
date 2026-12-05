@@ -96,16 +96,6 @@ describe('Preguntas frecuentes', () => {
       await screen.findByRole('heading', { name: 'Divide gastos sin enredos' })
     ).toBeInTheDocument();
   });
-
-  it('pone el título del documento mientras está abierta', async () => {
-    const { unmount } = renderWithProviders(undefined, {
-      route: '/preguntas',
-    });
-    await screen.findByRole('heading', { name: 'Preguntas frecuentes' });
-    expect(document.title).toBe('Preguntas frecuentes · Divizy');
-    unmount();
-    expect(document.title).not.toBe('Preguntas frecuentes · Divizy');
-  });
 });
 
 describe('Preguntas frecuentes en la bienvenida', () => {

@@ -2,7 +2,10 @@
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*"],
-    "rewrites": [{ "regex": "^[^.]*$", "destination": "/index.html" }],
+    "rewrites": [
+      { "source": "/preguntas", "destination": "/preguntas.html" },
+      { "regex": "^[^.]*$", "destination": "/app.html" }
+    ],
     "headers": [
       {
         "source": "**",
@@ -14,6 +17,10 @@
             "value": "strict-origin-when-cross-origin"
           }
         ]
+      },
+      {
+        "source": "{/groups,/groups/**,/shared,/shared/**}",
+        "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
       },
       {
         "source": "/assets/**",

@@ -9,7 +9,7 @@ export function chunkName(file) {
 }
 
 /**
- * What `index.html` loads before anything else: the entry script, its
+ * What the shell (`app.html`) loads before anything else: the entry script, its
  * modulepreloads and the stylesheets. Paths come back relative to `dist/`.
  */
 export function initialAssets(html) {

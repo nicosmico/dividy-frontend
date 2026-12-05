@@ -29,9 +29,9 @@ const gzipSize = (path) =>
 function measure() {
   let html;
   try {
-    html = readFileSync(new URL('index.html', dist), 'utf8');
+    html = readFileSync(new URL('app.html', dist), 'utf8');
   } catch {
-    console.error('No existe dist/index.html: corre `npm run build` primero.');
+    console.error('No existe dist/app.html: corre `npm run build` primero.');
     process.exit(2);
   }
   const initial = initialAssets(html);
